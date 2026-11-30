@@ -1,11 +1,426 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Backend Development Semester 5 coursework by Prachi Menon">
-<title>Backend Development — Semester 5</title>
-<style>
-:root{--ink:#172033;--muted:#5d687a;--line:#e5e9f0;--accent:#2457d6;--soft:#f5f7fb}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.6}a{color:var(--accent);font-weight:700;text-decoration:none}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}header{border-bottom:1px solid var(--line);background:linear-gradient(135deg,#f8faff,#fff)}nav{display:flex;justify-content:space-between;padding:22px 0;font-weight:700}.brand{color:var(--ink)}.hero{padding:76px 0 82px;max-width:760px}.eyebrow{color:var(--accent);font-size:.82rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(2.3rem,6vw,4.6rem);line-height:1.05;margin:14px 0 22px;letter-spacing:-.05em}.lead,.intro{color:var(--muted);font-size:1.2rem}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.button{display:inline-block;padding:11px 18px;border-radius:9px;background:var(--accent);color:#fff}.button.secondary{background:var(--soft);color:var(--accent)}section{padding:62px 0;border-bottom:1px solid var(--line)}h2{margin:0 0 10px;font-size:1.8rem}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}.card{border:1px solid var(--line);border-radius:14px;padding:24px}.card h3{margin:0 0 8px}.card p{color:var(--muted);margin:0 0 18px}.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.tag{padding:7px 11px;background:var(--soft);border-radius:999px;color:#354158;font-size:.9rem}footer{padding:28px 0 42px;color:var(--muted)}@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding:54px 0 62px}}
-</style></head>
-<body><header><div class="wrap"><nav><a class="brand" href="./">Backend Development</a><span>Semester 5</span></nav><div class="hero"><div class="eyebrow">Coursework repository</div><h1>Backend Development<br>Semester 5</h1><p class="lead">A structured collection of laboratory experiments, theory assignments and a Docker-based PBL project by Prachi Menon.</p><div class="actions"><a class="button" href="https://github.com/prachimenon94-code/Backend-Development-sem5">View repository</a><a class="button secondary" href="https://github.com/prachimenon94-code/PBL-Project">View PBL project</a></div></div></div></header>
-<main class="wrap"><section><h2>Coursework</h2><p class="intro">Explore the semester work through the repository sections below.</p><div class="grid"><article class="card"><h3>Laboratory</h3><p>Practical work in HTML, CSS, JavaScript, Node.js, Express, EJS, MongoDB, PostgreSQL and Django.</p><a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB"></a>Open LAB →</a></article><article class="card"><h3>Theory</h3><p>Assignments, notes, database concepts, unit programs and backend development material.</p><a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/THEORY"></a>Open THEORY →</a></article><article class="card"><h3>PBL Project</h3><p>FastAPI Student API with Docker, Compose, Nginx load balancing, health checks, logging and CI/CD.</p><a href="https://github.com/prachimenon94-code/PBL-Project">Open PBL-Project →</a></article></div></section><section><h2>Technologies</h2><p class="intro">HTML5 · CSS3 · JavaScript · Node.js · Express.js · EJS · MongoDB · PostgreSQL · Django · FastAPI · Docker · Nginx</p></section></main><footer class="wrap">Author: <strong>Prachi Menon</strong></footer></body></html>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backend Development — Semester 5</title>
+
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #5d687a;
+      --line: #e5e9f0;
+      --accent: #2457d6;
+      --soft: #f5f7fb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      background: white;
+    }
+
+    a {
+      color: var(--accent);
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(135deg, #f8faff, #ffffff);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      padding: 22px 0;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: var(--ink);
+    }
+
+    .hero {
+      padding: 70px 0;
+      max-width: 820px;
+    }
+
+    .label {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: 1.05;
+      margin: 15px 0 20px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 19px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .button {
+      padding: 11px 18px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: white;
+    }
+
+    .button.secondary {
+      background: var(--soft);
+      color: var(--accent);
+    }
+
+    section {
+      padding: 55px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+      margin-top: 25px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+      background: white;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 18px;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .tags {
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    footer {
+      padding: 28px 0 40px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="./">Backend Development</a>
+      <span>Semester 5</span>
+    </nav>
+
+    <div class="hero">
+      <div class="label">Complete Coursework Portal</div>
+
+      <h1>
+        Backend Development<br>
+        Semester 5
+      </h1>
+
+      <p class="lead">
+        Laboratory experiments, theory assignments, unit programs and the
+        PBL project by <strong>Prachi Menon</strong>.
+      </p>
+
+      <div class="buttons">
+        <a class="button"
+           href="https://github.com/prachimenon94-code/Backend-Development-sem5">
+          Repository
+        </a>
+
+        <a class="button secondary"
+           href="https://github.com/prachimenon94-code/PBL-Project">
+          PBL Repository
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section>
+    <h2>Laboratory Experiments</h2>
+
+    <p class="intro">
+      Practical work in frontend and backend development.
+      Each experiment links directly to its GitHub files.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Experiment 01 — HTML5</h3>
+        <p>HTML5 elements, forms, multimedia, tables, lists and semantic page structure.</p>
+        <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp01_HTML5">
+          Open Files →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Experiment 02 — CSS</h3>
+        <p>Selectors, external, internal and inline CSS, Flexbox, Grid and animations.</p>
+        <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp02_CSS">
+          Open Files →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Experiment 03 — Responsive Design</h3>
+        <p>Responsive HTML and CSS layouts with breakpoints and flexible content.</p>
+        <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp03_Responsive_HTML_CSS">
+          Open Files →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Experiment 04 — Bootstrap and Tailwind</h3>
+        <p>Responsive interfaces using Bootstrap and Tailwind CSS utilities.</p>
+        <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp04_Bootstrap_Tailwind">
+          Open Files →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Experiment 05 — JavaScript</h3>
+        <p>Arrays, objects, functions and interactive browser programming.</p>
+        <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp05_JS_Arrays_Objects_Functions">
+          Open Files →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Experiments 07 and 08 — ES6, DOM and Events</h3>
+        <p>Modern JavaScript, DOM manipulation, event handling and To-Do applications.</p>
+        <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp07_08_ES6_DOM_Events">
+          Open Files →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Experiments 09–11 — AJAX, XML, JSON and jQuery</h3>
+        <p>Asynchronous requests, XML, JSON, jQuery and dynamic web pages.</p>
+        <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp09_10_11_AJAX_XML_JSON_jQuery">
+          Open Files →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Experiment 12 — Node, Express and EJS</h3>
+        <p>Express routing, EJS views, forms and server-side applications.</p>
+        <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp12_Node_Express_EJS">
+          Open Files →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Experiment 13 — Express, Mongoose and Users</h3>
+        <p>MongoDB integration with Mongoose and user-focused backend operations.</p>
+        <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp13A_Express_Mongoose_Users">
+          Open Files →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Experiment 14 — PostgreSQL and MongoDB</h3>
+        <p>Relational and document database operations using Node.js.</p>
+        <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp14_PostgreSQL_MongoDB">
+          Open Files →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Experiment 15 — Django To-Do</h3>
+        <p>Django models, templates, URLs and CRUD To-Do functionality.</p>
+        <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp15_Django_Todo">
+          Open Files →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Theory, Assignments and Unit Programs</h2>
+
+    <p class="intro">
+      Written assignments, database work, backend concepts and executable unit examples.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Assignment 01 — Notes App</h3>
+        <p>Notes application using LocalStorage, JSON, JavaScript and CRUD operations.</p>
+        <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/THEORY/Assignment%2001%20-%20Notes%20App">
+          Open Assignment →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Assignment 02 — PostgreSQL JSONB</h3>
+        <p>JSONB product catalog, queries, indexing and PostgreSQL database work.</p>
+        <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/THEORY/Assignment%2002%20-%20PostgreSQL%20JSONB">
+          Open Assignment →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>PostgreSQL JSONB vs MongoDB</h3>
+        <p>Comparison of document storage, querying, indexing and database design.</p>
+        <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/blob/main/THEORY/Assignment%202%20PostgreSQL%20JSONB%20vs%20MongoDB.md">
+          Read Assignment →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Unit 1 — FastAPI and HTTP</h3>
+        <p>REST concepts, FastAPI, HTTP sessions and server-side programming.</p>
+        <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/THEORY">
+          Open Unit Files →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Unit 2 — Authentication and RBAC</h3>
+        <p>Authentication, authorization, role-based access control and CRUD queries.</p>
+        <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/THEORY">
+          Open Unit Files →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Units 3–5 — Backend Systems</h3>
+        <p>Middleware, caching, automation, API testing, logging, WebSockets and microservices.</p>
+        <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/THEORY">
+          Open Unit Files →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>PBL Project — FastAPI Student API</h2>
+
+    <p class="intro">
+      A production-oriented backend project developed separately and linked to this coursework portal.
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Application</h3>
+        <p>
+          FastAPI REST endpoints for student data with Swagger documentation,
+          structured logging and a health endpoint.
+        </p>
+        <a href="https://github.com/prachimenon94-code/PBL-Project/blob/main/main.py">
+          View main.py →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Docker and Scaling</h3>
+        <p>
+          Dockerfile and Docker Compose run two API instances behind an Nginx
+          load balancer.
+        </p>
+        <a href="https://github.com/prachimenon94-code/PBL-Project/blob/main/docker-compose.yml">
+          View Compose File →
+        </a>
+      </div>
+
+      <div class="card">
+        <h3>Monitoring and CI/CD</h3>
+        <p>
+          Health checks, structured request logs and GitHub Actions publishing
+          the Docker image.
+        </p>
+        <a href="https://github.com/prachimenon94-code/PBL-Project">
+          View Complete PBL Project →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Technologies Covered</h2>
+
+    <p class="tags">
+      HTML5 · CSS3 · JavaScript · Node.js · Express.js · EJS ·
+      MongoDB · PostgreSQL · Django · FastAPI · Docker · Nginx ·
+      GitHub Actions
+    </p>
+  </section>
+
+</main>
+
+<footer class="container">
+  Author: <strong>Prachi Menon</strong> ·
+  <a href="https://github.com/prachimenon94-code/Backend-Development-sem5">
+    View Source Repository
+  </a>
+</footer>
+
+</body>
+</html>
