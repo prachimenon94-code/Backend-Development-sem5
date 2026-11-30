@@ -72,7 +72,7 @@ async function main() {
   channel.on('attendance:update', (evt) => {
     console.log('[RealTime Event]', evt);
   });
-  channel.broadcastAttendance('590015937', 'PRESENT');
+  channel.broadcastAttendance('590015329', 'PRESENT');
 
   let attempt = 0;
   const unstableNotificationService = async () => {

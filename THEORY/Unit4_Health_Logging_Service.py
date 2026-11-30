@@ -12,7 +12,7 @@ import time
 from datetime import datetime, timezone
 
 STUDENTS = [
-    {"id": 1, "name": "Ayush Yadav", "sapid": "590015937", "branch": "CSE"},
+    {"id": 1, "name": "Prachi Menon", "sapid": "590015329", "branch": "CSE"},
     {"id": 2, "name": "Meera Nair", "sapid": "590015901", "branch": "IT"},
 ]
 

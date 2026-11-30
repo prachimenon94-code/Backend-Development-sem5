@@ -1,7 +1,7 @@
 # Assignment 2 — PostgreSQL as SQL + NoSQL: Working with JSONB
 
-**Name:** Ayush Yadav  
-**SAP ID / Roll No:** `590015937`  
+**Name:** Prachi Menon  
+**SAP ID / Roll No:** `590015329`  
 **Course:** Backend Development (`CSFS3008P`)
 
 ---

@@ -37,7 +37,7 @@ INSERT INTO departments (dept_code, dept_name) VALUES
 ('IT', 'Information Technology');
 
 INSERT INTO students (full_name, email, dept_id, enrollment_year) VALUES
-('Ayush Yadav', 'ayush@university.edu', 1, 2024),
+('Prachi Menon', 'prachi@university.edu', 1, 2024),
 ('Meera Nair', 'meera@university.edu', 2, 2024);
 
 INSERT INTO courses (course_code, title, credits) VALUES

@@ -24,7 +24,7 @@ class StudentOut(StudentCreate):
 
 
 students_db: Dict[int, StudentOut] = {
-    1: StudentOut(id=1, name="Ayush Yadav", branch="CSE", semester=5),
+    1: StudentOut(id=1, name="Prachi Menon", branch="CSE", semester=5),
     2: StudentOut(id=2, name="Meera Nair", branch="IT", semester=5),
 }
 next_id = 3

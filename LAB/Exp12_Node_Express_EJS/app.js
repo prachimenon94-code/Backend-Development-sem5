@@ -34,7 +34,7 @@ app.get('/json', (req, res) => {
   res.json({
     message: 'This is JSON response',
     status: 'success',
-    data: { name: 'Ayush Yadav', course: 'Backend Development' }
+    data: { name: 'Prachi Menon', course: 'Backend Development' }
   });
 });
 
@@ -43,7 +43,7 @@ app.get('/status', (req, res) => {
 });
 
 // Lab Task 1: Student info in text, HTML, and JSON
-const myInfo = { name: 'Ayush Yadav', rollNo: '590015937', branch: 'B.Tech CSE' };
+const myInfo = { name: 'Prachi Menon', rollNo: '590015329', branch: 'B.Tech CSE' };
 app.get('/info/text', (req, res) => {
   res.type('text/plain').send(`Name: ${myInfo.name} | Roll No: ${myInfo.rollNo} | Branch: ${myInfo.branch}`);
 });
