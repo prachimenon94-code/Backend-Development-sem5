@@ -1,0 +1,6 @@
+﻿exclude:
+  - LAB
+  - THEORY
+  - README.md
+  - PBL Assignment.md
+  - .gitignore
