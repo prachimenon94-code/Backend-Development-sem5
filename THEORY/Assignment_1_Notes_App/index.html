@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 1 — LocalStorage Notes App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <h1>Notes App</h1>
+        <p class="subtitle">Assignment 1 (Unit 1 L07) &mdash; Persisted via <code>localStorage</code> &amp; JSON</p>
+      </div>
+      <button id="themeToggle" type="button" class="btn secondary">Dark Mode</button>
+    </header>
+
+    <section class="composer card">
+      <form id="noteForm" class="note-form">
+        <input type="text" id="noteInput" placeholder="Write a note..." maxlength="500" required>
+        <select id="categorySelect" aria-label="Note category">
+          <option value="General">General</option>
+          <option value="Study">Study</option>
+          <option value="Work">Work</option>
+          <option value="Personal">Personal</option>
+        </select>
+        <button type="submit" class="btn primary">Add Note</button>
+      </form>
+      <p id="formMessage" class="feedback" role="status"></p>
+    </section>
+
+    <section class="toolbar card">
+      <input type="text" id="searchInput" placeholder="Search notes...">
+      <select id="filterCategory" aria-label="Filter by category">
+        <option value="ALL">All Categories</option>
+        <option value="General">General</option>
+        <option value="Study">Study</option>
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+      </select>
+      <div class="io-actions">
+        <button id="exportBtn" type="button" class="btn secondary">Export JSON</button>
+        <label class="btn secondary file-label">
+          Import JSON
+          <input type="file" id="importInput" accept=".json" hidden>
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <p id="statsBar" class="stats"></p>
+      <div id="notesList" class="notes-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

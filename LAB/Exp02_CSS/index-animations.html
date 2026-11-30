@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Animations &amp; Transitions — Experiment 2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f4f8; padding: 30px; color: #2c3e50; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { text-align: center; margin-bottom: 28px; }
+        .section { background: white; padding: 24px; border-radius: 12px; margin-bottom: 24px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); }
+        h2 { color: #2980b9; margin-bottom: 14px; }
+        .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px; }
+        .transition-box {
+            background: #3498db; color: white; padding: 26px 16px; text-align: center;
+            border-radius: 8px; font-weight: bold; cursor: pointer; transition: all 0.4s ease;
+        }
+        .transition-box:hover { transform: translateY(-5px) scale(1.05); background: #e74c3c; border-radius: 18px; }
+        .transition-box.rotate:hover { transform: rotate(180deg); background: #f39c12; border-radius: 50%; }
+        .transition-box.opacity:hover { opacity: 0.35; transform: none; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .animation-box {
+            background: #2ecc71; color: white; padding: 26px 16px;
+            text-align: center; border-radius: 8px; font-weight: bold;
+        }
+        .bounce { animation: bounce 1.5s ease infinite; }
+        .pulse { animation: pulse 1.5s ease infinite; background: #9b59b6; }
+        .spinner {
+            width: 54px; height: 54px; margin: 0 auto; border-radius: 50%;
+            border: 6px solid #dce4ec; border-top-color: #3498db;
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CSS Animations &amp; Transitions</h1>
+
+        <section class="section">
+            <h2>CSS Transitions (Hover)</h2>
+            <div class="demo-grid">
+                <div class="transition-box">Lift &amp; Scale</div>
+                <div class="transition-box rotate">Rotate 180&deg;</div>
+                <div class="transition-box opacity">Opacity Fade</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Keyframe Animations</h2>
+            <div class="demo-grid" style="align-items: center;">
+                <div class="animation-box bounce">Bounce</div>
+                <div class="animation-box pulse">Pulse</div>
+                <div>
+                    <div class="spinner" aria-label="Loading spinner"></div>
+                    <p style="text-align: center; margin-top: 8px;">Spinner</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{% extends "todo/base.html" %}
+{% block title %}Add Task | Django To-Do{% endblock %}
+{% block content %}
+<form method="post" class="task-form">
+    {% csrf_token %}
+    <label for="title">Task title</label>
+    <input id="title" name="title" type="text" maxlength="200" required autofocus>
+    <button class="button" type="submit">Add Task</button>
+</form>
+<a href="{% url 'task_list' %}">← Back to tasks</a>
+{% endblock %}
+

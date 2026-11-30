@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student &amp; Course Directory — Exp 09, 10 &amp; 11</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Student &amp; Course Directory (AJAX, XML, JSON &amp; jQuery)</h1>
+
+    <div class="actions">
+      <button id="loadJson" type="button">Load JSON Students (jQuery AJAX)</button>
+      <button id="loadXml" type="button">Load XML Students (Fetch + DOMParser)</button>
+      <button id="loadCourses" type="button">Load Course Directory (JSON)</button>
+    </div>
+
+    <div class="filters">
+      <input type="text" id="searchInput" placeholder="Filter loaded students by name...">
+      <select id="courseSelect" aria-label="Select course">
+        <option value="">All Courses</option>
+        <option value="B.Tech CSE">B.Tech CSE</option>
+        <option value="B.Tech IT">B.Tech IT</option>
+        <option value="B.Tech AI/ML">B.Tech AI/ML</option>
+      </select>
+      <button id="filterCourseBtn" type="button">Load by Selected Course</button>
+    </div>
+
+    <p id="status" role="status">Select an option to load student or course data.</p>
+
+    <h2>Students</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Course</th>
+          <th>Email</th>
+          <th>Semester</th>
+        </tr>
+      </thead>
+      <tbody id="studentTable"></tbody>
+    </table>
+
+    <h2>Course Directory</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Course Title</th>
+          <th>Credits</th>
+          <th>Instructor</th>
+        </tr>
+      </thead>
+      <tbody id="courseTable"></tbody>
+    </table>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "exp12-nodejs-express-ejs",
+  "version": "1.0.0",
+  "description": "Experiment 12: Node.js, Express.js, EJS Templating, and Nodemon",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "keywords": ["nodejs", "express", "ejs", "nodemon"],
+  "author": "Ayush Yadav",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

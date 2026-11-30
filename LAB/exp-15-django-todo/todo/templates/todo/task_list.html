@@ -1,0 +1,11 @@
+{% extends "todo/base.html" %}
+{% block title %}Tasks | Django To-Do{% endblock %}
+{% block content %}
+<a class="button" href="{% url 'add_task' %}">+ Add New Task</a>
+<ul class="tasks">
+    {% for task in tasks %}
+        {% include "todo/task_item.html" with task=task %}
+    {% empty %}<li class="empty">No tasks yet. Add your first task.</li>{% endfor %}
+</ul>
+{% endblock %}
+

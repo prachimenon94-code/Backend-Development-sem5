@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 03 — Responsive Web Page (HTML &amp; CSS)</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navigation Bar (Flexbox) */
+    nav {
+      background-color: #222;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      color: white;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 4px;
+    }
+
+    nav ul li a:hover {
+      background-color: #555;
+    }
+
+    /* Header */
+    .header {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    /* CSS Grid Cards: 4 columns >1024px, 3 columns 769-1024px */
+    .container {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 20px;
+      flex: 1;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .card h2 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .card p {
+      line-height: 1.6;
+      color: #666;
+    }
+
+    /* Exercise 2: Responsive Image */
+    .card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin-top: 12px;
+      display: block;
+    }
+
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    /* Laptop / Small Desktop: 3 columns */
+    @media (max-width: 1024px) {
+      .container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Tablet: 2 columns */
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .header h1 {
+        font-size: 1.35rem;
+      }
+      nav ul {
+        gap: 10px;
+      }
+    }
+
+    /* Phone: 1 column + stacked navbar */
+    @media (max-width: 480px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    /* Exercise 3: System Dark Mode Support */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #1a1a1a;
+        color: #e0e0e0;
+      }
+      .card {
+        background-color: #262626;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      }
+      .card h2 {
+        color: #f0f0f0;
+      }
+      .card p {
+        color: #c8c8c8;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">MySite</div>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="header">
+    <h1>My Responsive Page</h1>
+    <p>Resize the browser window across 1024px, 768px, and 480px breakpoints</p>
+  </div>
+
+  <main class="container">
+    <div class="card">
+      <h2>Card 1 — Grid Layout</h2>
+      <p>Shows 4 columns above 1024px, 3 columns up to 1024px, 2 columns on tablets (&le;768px), and 1 column on phones (&le;480px).</p>
+    </div>
+
+    <div class="card">
+      <h2>Card 2 — Media Queries</h2>
+      <p>Media queries adapt typography, navigation alignment, and grid column templates smoothly across devices.</p>
+    </div>
+
+    <div class="card">
+      <h2>Card 3 — Pure CSS</h2>
+      <p>Built from scratch using semantic HTML5, Flexbox navigation, CSS Grid, and mobile-responsive rules with zero external frameworks.</p>
+    </div>
+
+    <div class="card">
+      <h2>Card 4 — Responsive Image</h2>
+      <p>Images scale cleanly inside fluid containers using <code>max-width: 100%; height: auto;</code>.</p>
+      <img src="https://via.placeholder.com/400x200/333333/ffffff?text=Responsive+Image" alt="Responsive placeholder illustration">
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 My Responsive Page — Experiment 03</p>
+  </footer>
+</body>
+</html>

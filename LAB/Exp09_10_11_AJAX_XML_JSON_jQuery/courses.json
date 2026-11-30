@@ -1,0 +1,9 @@
+{
+  "courses": [
+    { "code": "CSFS3008P", "title": "Backend Development Lab", "credits": 2, "instructor": "Dr. Prateek Raj Gautam" },
+    { "code": "CSFS3007", "title": "Backend Engineering Theory", "credits": 3, "instructor": "Dr. Prateek Raj Gautam" },
+    { "code": "CSEG3060", "title": "Formal Languages & Automata Theory", "credits": 3, "instructor": "Prof. R. Sharma" },
+    { "code": "CSDB2004", "title": "Database Management Systems", "credits": 4, "instructor": "Prof. N. Verma" },
+    { "code": "CSNW3001", "title": "Computer Networks & APIs", "credits": 3, "instructor": "Prof. A. Nair" }
+  ]
+}

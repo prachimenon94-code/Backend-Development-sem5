@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internal CSS Example — Experiment 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #eef2f7;
+            color: #2c3e50;
+            padding: 30px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        h1 {
+            color: #27ae60;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #27ae60;
+            padding-bottom: 8px;
+        }
+        .box-model-demo {
+            background: #e8f8f5;
+            border: 4px solid #16a085;
+            padding: 20px;
+            margin: 24px 0;
+            border-radius: 6px;
+        }
+        .badge {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Internal CSS Styling</h1>
+        <p><span class="badge">&lt;style&gt; inside &lt;head&gt;</span></p>
+        <p style="margin-top: 12px;">Internal CSS applies rules to a single HTML document by placing a <code>&lt;style&gt;</code> block in the document head.</p>
+
+        <div class="box-model-demo">
+            <h2>CSS Box Model Demo</h2>
+            <p>Content &rarr; Padding (20px) &rarr; Border (4px solid) &rarr; Margin (24px vertical).</p>
+        </div>
+    </div>
+</body>
+</html>

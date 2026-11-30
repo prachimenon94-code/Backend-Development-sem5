@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Submitted</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 520px; margin: 40px auto; padding: 20px; }
+    .card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 24px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Registration Confirmed</h1>
+    <p><strong>Name:</strong> <%= submission.name %></p>
+    <p><strong>Email:</strong> <%= submission.email %></p>
+    <p><strong>Course:</strong> <%= submission.course %></p>
+    <p><strong>Semester:</strong> <%= submission.semester %></p>
+    <p><a href="/student-register">Submit another registration</a></p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inline CSS Example — Experiment 2</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #fdf6f6; color: #333; margin: 0; padding: 30px;">
+    <header style="background-color: #c0392b; color: white; padding: 24px; border-radius: 8px; text-align: center; margin-bottom: 24px;">
+        <h1 style="margin: 0 0 8px 0;">Inline CSS Styling</h1>
+        <p style="margin: 0;">Applied directly on HTML elements via the <code>style</code> attribute</p>
+    </header>
+
+    <main style="max-width: 800px; margin: 0 auto; background: white; padding: 24px; border-radius: 8px; border: 1px solid #f0d0d0;">
+        <h2 style="color: #e74c3c; margin-top: 0;">Highest Specificity (1000)</h2>
+        <p style="line-height: 1.6;">
+            Inline styles override external and internal stylesheets (unless <code>!important</code> is used).
+            They are useful for quick tests or HTML email templates, though harder to maintain in large apps.
+        </p>
+        <div style="background: #fef2f2; border-left: 4px solid #e74c3c; padding: 12px 16px; margin-top: 16px;">
+            <strong style="color: #c0392b;">Example:</strong>
+            <code>&lt;h1 style="color: red;"&gt;Hello&lt;/h1&gt;</code>
+        </div>
+    </main>
+</body>
+</html>

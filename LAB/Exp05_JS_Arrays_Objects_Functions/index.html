@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exp 5: JavaScript Arrays, Objects &amp; Functions</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 16px; background: #f4f7fb; color: #1e293b; }
+    .card { background: #fff; border: 1px solid #dbe2ee; border-radius: 10px; padding: 20px; margin-bottom: 18px; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; }
+    input { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; margin-right: 6px; }
+    button { padding: 8px 14px; border: none; border-radius: 6px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Exp 5: JavaScript Arrays, Objects &amp; Functions</h1>
+
+  <div class="card">
+    <h2>Console Output (<code>script.js</code> &amp; <code>script2.js</code>)</h2>
+    <pre id="consoleOutput"></pre>
+  </div>
+
+  <div class="card">
+    <h2>PBL Activity: Library Book Utility (<code>addBook</code> &amp; <code>findBook</code>)</h2>
+    <div style="margin-bottom: 12px;">
+      <input type="text" id="bookTitle" placeholder="Book Title">
+      <input type="text" id="bookAuthor" placeholder="Author">
+      <button type="button" id="addBookBtn">Add Book</button>
+    </div>
+    <div style="margin-bottom: 12px;">
+      <input type="text" id="searchTitle" placeholder="Search title...">
+      <button type="button" id="findBookBtn">Find Book</button>
+    </div>
+    <p id="searchResult" style="font-weight: 600;"></p>
+    <ul id="libraryList"></ul>
+  </div>
+
+  <script>
+    const outputEl = document.getElementById('consoleOutput');
+    const origLog = console.log.bind(console);
+    console.log = (...args) => {
+      origLog(...args);
+      const formatted = args.map((a) => (typeof a === 'object' ? JSON.stringify(a) : String(a))).join(' ');
+      outputEl.textContent += formatted + '\n';
+    };
+  </script>
+  <script src="script.js"></script>
+  <script src="script2.js"></script>
+  <script>
+    const library = [
+      { title: 'Clean Code', author: 'Robert C. Martin' },
+      { title: "You Don't Know JS", author: 'Kyle Simpson' }
+    ];
+
+    function addBook(title, author) {
+      const book = { title, author };
+      library.push(book);
+      return book;
+    }
+
+    function findBook(title) {
+      return library.find((b) => b.title.toLowerCase() === title.toLowerCase()) || null;
+    }
+
+    function renderLibrary() {
+      const ul = document.getElementById('libraryList');
+      ul.replaceChildren();
+      library.forEach((b) => {
+        const li = document.createElement('li');
+        li.textContent = `${b.title} — ${b.author}`;
+        ul.appendChild(li);
+      });
+    }
+
+    document.getElementById('addBookBtn').addEventListener('click', () => {
+      const title = document.getElementById('bookTitle').value.trim();
+      const author = document.getElementById('bookAuthor').value.trim();
+      if (!title || !author) return;
+      addBook(title, author);
+      document.getElementById('bookTitle').value = '';
+      document.getElementById('bookAuthor').value = '';
+      renderLibrary();
+    });
+
+    document.getElementById('findBookBtn').addEventListener('click', () => {
+      const title = document.getElementById('searchTitle').value.trim();
+      const found = findBook(title);
+      document.getElementById('searchResult').textContent = found
+        ? `Found: ${found.title} by ${found.author}`
+        : 'Book not found.';
+    });
+
+    renderLibrary();
+  </script>
+</body>
+</html>

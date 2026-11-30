@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Selectors — Experiment 2</title>
+    <style>
+        /* 1. Universal Selector */
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        /* 2. Element Selector */
+        body { background: #f4f6f9; color: #2c3e50; padding: 30px; line-height: 1.6; }
+
+        /* 3. ID Selector */
+        #main-header { background: #2c3e50; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+
+        /* 4. Class Selector */
+        .card { background: white; padding: 20px; border-radius: 8px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+
+        /* 5. Descendant Selector */
+        .card p { margin: 8px 0; color: #444; }
+
+        /* 6. Child Selector */
+        ul.direct-list > li { color: #2980b9; font-weight: 600; margin: 4px 0; }
+
+        /* 7. Adjacent Sibling Selector */
+        h2 + p { background: #eaf4fc; padding: 8px 12px; border-left: 4px solid #3498db; }
+
+        /* 8. General Sibling Selector */
+        h3 ~ span { display: inline-block; background: #eee; padding: 3px 8px; border-radius: 4px; margin-right: 6px; }
+
+        /* 9. Attribute Selector */
+        input[type="email"] { border: 2px solid #27ae60; padding: 8px; border-radius: 4px; width: 260px; }
+
+        /* 10. Pseudo-class Selector */
+        button.btn:hover { background: #2980b9; color: white; }
+        button.btn { padding: 8px 16px; border: 1px solid #2980b9; background: white; color: #2980b9; border-radius: 4px; cursor: pointer; }
+
+        /* 11. Pseudo-element Selector */
+        p.dropcap::first-letter { font-size: 1.6rem; font-weight: bold; color: #e74c3c; }
+    </style>
+</head>
+<body>
+    <header id="main-header">
+        <h1>CSS Selectors Showcase (11 Selector Types)</h1>
+    </header>
+
+    <section class="card">
+        <h2>Adjacent &amp; Descendant Selectors</h2>
+        <p>This paragraph immediately follows &lt;h2&gt; (matched by <code>h2 + p</code>).</p>
+        <p class="dropcap">First letter styled via <code>::first-letter</code> pseudo-element.</p>
+    </section>
+
+    <section class="card">
+        <h3>Child &amp; General Sibling Selectors</h3>
+        <span>Tag A</span>
+        <span>Tag B</span>
+        <ul class="direct-list">
+            <li>Direct Child Item 1</li>
+            <li>Direct Child Item 2</li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>Attribute &amp; Pseudo-class Selectors</h2>
+        <input type="email" placeholder="Matched by input[type='email']">
+        <button class="btn" type="button">Hover Me (:hover)</button>
+    </section>
+</body>
+</html>

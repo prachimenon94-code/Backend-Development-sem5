@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Flexbox &amp; Grid Layout — Experiment 2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            color: #2c3e50;
+            padding: 24px;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            background: #181a1f;
+            color: #e6edf3;
+        }
+        body.dark .section {
+            background: #22262e;
+            color: #e6edf3;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .theme-btn {
+            padding: 8px 16px; border: none; border-radius: 6px;
+            background: #2c3e50; color: white; cursor: pointer; font-weight: 600;
+        }
+        .section {
+            background: white; padding: 24px; border-radius: 10px;
+            margin-bottom: 24px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        h2 { color: #2980b9; margin-bottom: 14px; }
+        .flex-container {
+            display: flex; gap: 12px; background: #ebf5fb; padding: 14px;
+            border-radius: 8px; margin-bottom: 14px;
+        }
+        .flex-container.column { flex-direction: column; }
+        .flex-container.space-between { justify-content: space-between; }
+        .flex-container.wrap { flex-wrap: wrap; }
+        .flex-item {
+            background: #3498db; color: white; padding: 16px; border-radius: 6px;
+            text-align: center; font-weight: bold; flex: 1;
+        }
+        .grow-2 { flex: 2; background: #2ecc71; }
+        .grow-3 { flex: 3; background: #9b59b6; }
+
+        .grid-container {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 14px; background: #fef9e7; padding: 14px; border-radius: 8px;
+        }
+        .grid-item {
+            background: #e67e22; color: white; padding: 20px; border-radius: 6px;
+            text-align: center; font-weight: bold;
+        }
+        .span-2 { grid-column: span 2; background: #8e44ad; }
+        .span-row-2 { grid-row: span 2; background: #16a085; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <h1>CSS Flexbox &amp; Grid Layouts</h1>
+            <button class="theme-btn" id="themeToggle" type="button">Toggle Dark Mode</button>
+        </div>
+
+        <section class="section">
+            <h2>Flexbox Layout (1D)</h2>
+            <div class="flex-container">
+                <div class="flex-item">flex: 1</div>
+                <div class="flex-item grow-2">flex: 2</div>
+                <div class="flex-item grow-3">flex: 3</div>
+            </div>
+            <div class="flex-container space-between">
+                <div class="flex-item" style="flex: 0 1 140px;">Left</div>
+                <div class="flex-item" style="flex: 0 1 140px;">Center</div>
+                <div class="flex-item" style="flex: 0 1 140px;">Right</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>CSS Grid Layout (2D)</h2>
+            <div class="grid-container">
+                <div class="grid-item">1</div>
+                <div class="grid-item span-2">2 (grid-column: span 2)</div>
+                <div class="grid-item">3</div>
+                <div class="grid-item span-row-2">4 (grid-row: span 2)</div>
+                <div class="grid-item">5</div>
+                <div class="grid-item">6</div>
+                <div class="grid-item">7</div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailwind Responsive Page — Experiment 04</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+  <nav class="bg-gray-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <span class="text-xl font-bold">MySite</span>
+      <ul class="flex gap-6">
+        <li><a href="#" class="hover:text-gray-300">Home</a></li>
+        <li><a href="#services" class="hover:text-gray-300">Services</a></li>
+        <li><a href="#contact" class="hover:text-gray-300">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="max-w-6xl mx-auto px-4 py-16 flex flex-col lg:flex-row items-center gap-12">
+    <div class="lg:w-1/2">
+      <h1 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+        Welcome to MySite
+      </h1>
+      <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+        Tailwind lets you build custom designs by composing utility classes.
+        Every style is right here in the HTML — no separate CSS file needed.
+      </p>
+      <div class="flex gap-4">
+        <a href="#services" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700">
+          Get Started
+        </a>
+        <a href="#contact" class="border-2 border-gray-900 text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-gray-900 hover:text-white">
+          Contact Us
+        </a>
+      </div>
+    </div>
+    <div class="lg:w-1/2">
+      <img src="https://via.placeholder.com/500x300/2563eb/ffffff?text=Tailwind+CSS+Hero"
+           class="w-full rounded-xl shadow-lg" alt="Tailwind Hero Illustration">
+    </div>
+  </section>
+
+  <!-- Card Grid -->
+  <section id="services" class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-3xl font-bold text-center mb-8">Our Services</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow">
+        <h3 class="text-xl font-semibold text-blue-600 mb-3">Web Design</h3>
+        <p class="text-gray-600 leading-relaxed mb-4">
+          Beautiful, responsive websites built with modern frameworks and best practices.
+        </p>
+        <a href="#" class="text-blue-600 font-semibold hover:underline">Learn More &rarr;</a>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow">
+        <h3 class="text-xl font-semibold text-green-600 mb-3">Development</h3>
+        <p class="text-gray-600 leading-relaxed mb-4">
+          Full-stack development with Node.js, Python, and cloud deployment.
+        </p>
+        <a href="#" class="text-green-600 font-semibold hover:underline">Learn More &rarr;</a>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow">
+        <h3 class="text-xl font-semibold text-red-600 mb-3">SEO</h3>
+        <p class="text-gray-600 leading-relaxed mb-4">
+          Optimize your site for search engines and drive organic traffic growth.
+        </p>
+        <a href="#" class="text-red-600 font-semibold hover:underline">Learn More &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exercise 2: Responsive Contact Form -->
+  <section id="contact" class="max-w-3xl mx-auto px-4 py-12">
+    <div class="bg-white rounded-xl shadow-md p-8">
+      <h2 class="text-2xl font-bold mb-6">Contact Us</h2>
+      <form class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="twName" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+            <input type="text" id="twName" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Ayush Yadav" required>
+          </div>
+          <div>
+            <label for="twEmail" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+            <input type="email" id="twEmail" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="name@example.com" required>
+          </div>
+        </div>
+        <div>
+          <label for="twSubject" class="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+          <input type="text" id="twSubject" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Project Inquiry">
+        </div>
+        <div>
+          <label for="twMessage" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+          <textarea id="twMessage" rows="4" class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Write your message..."></textarea>
+        </div>
+        <button type="submit" class="bg-blue-600 text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-blue-700">
+          Send Message
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-gray-900 text-white text-center py-4">
+    <p>&copy; 2026 MySite — Built with Tailwind CSS</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<li class="task {% if task.completed %}completed{% endif %}">
+    <span>{{ task.title }}</span>
+    <span class="actions">
+        <a href="{% url 'toggle_task' task.id %}">{% if task.completed %}Undo{% else %}Complete{% endif %}</a>
+        <a class="delete" href="{% url 'delete_task' task.id %}">Delete</a>
+    </span>
+</li>
+
