@@ -30,7 +30,7 @@
             <div class="post">
 
                 <h2>
-                    <a href="/posts/<%= post._id %>">
+                    <a href="/posts/<%= post.id %>">
                         <%= post.title %>
                     </a>
                 </h2>
@@ -38,7 +38,7 @@
                 <p class="post-meta">
                     By <strong><%= post.author %></strong>
                     &nbsp;•&nbsp;
-                    <%= post.createdAt.toLocaleString() %>
+                    <%= new Date(post.createdAt).toLocaleString() %>
                 </p>
 
             </div>

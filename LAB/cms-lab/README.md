@@ -1,84 +1,33 @@
-# CMS - Content Management System
+# Containerized CMS
 
-A simple Content Management System developed as part of the Backend Development laboratory.
+Express/EJS CMS with create, view, update and delete post operations. Posts are stored in `docker-data/posts.json` and survive container recreation.
 
-## Technologies Used
+## Technologies
 
-- Node.js
-- Express.js
-- EJS
-- MongoDB
-- Mongoose
+Node.js 20, Express.js, EJS, JSON storage and Docker.
 
-## Features
+## Local setup
 
-- Create new posts
-- View posts
-- Edit posts
-- Delete posts
-- Server-side rendering using EJS
-- Express routing
-- Middleware
-- MongoDB database connectivity
+Run `npm install`, then `npm start`, and open `http://localhost:3000`.
 
-## Project Structure
+## Docker
 
-```text
-cms-lab/
-├── public/
-│   └── style.css
-├── views/
-│   ├── edit-post.ejs
-│   ├── new-post.ejs
-│   ├── post.ejs
-│   └── posts.ejs
-├── app.js
-├── package.json
-└── package-lock.json
-```
+From `LAB/cms-lab`, build with `docker build -t cms-app:v1 .`.
 
-## How to Run
+Run on Linux/macOS: `docker run -d --name cms-app -p 8080:3000 -v "$(pwd)/docker-data:/app/data" cms-app:v1`.
 
-Install the required dependencies:
+Run in PowerShell: `docker run -d --name cms-app -p 8080:3000 -v "${PWD}/docker-data:/app/data" cms-app:v1`.
 
-```bash
-npm install
-```
+Open `http://localhost:8080`. The host `docker-data` directory maps to `/app/data`, where the application writes `posts.json`.
 
-Start the application:
+## Persistence test
 
-```bash
-node app.js
-```
+Create a post, run `docker stop cms-app` and `docker rm cms-app`, then run the same `docker run` command again. The post remains available.
 
-Then open the application in your browser at:
+## Useful commands
 
-```text
-http://localhost:3000
-```
+`docker images`, `docker ps`, `docker logs cms-app`, `docker exec -it cms-app sh`, `docker stop cms-app`, `docker rm cms-app`.
 
-## Backend Concepts Demonstrated
+## Report
 
-- Express.js server setup
-- HTTP routes
-- Middleware
-- Request and response handling
-- Server-side rendering
-- EJS templates
-- MongoDB
-- Mongoose
-- CRUD operations
-
-## Screenshots
-
-### CMS Project
-
-The CMS application running in the browser:
-
-![CMS Project](screenshots/cms-screenshot.png)
-
-### MongoDB Database
-
-The MongoDB collection containing the CMS posts:
-
-![MongoDB Data](screenshots/mongodb-data.png)
+[Open the Docker containerization assignment report](DOCKER-ASSIGNMENT-REPORT.md).

@@ -1,0 +1,8 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+screenshots
+README.md
+DOCKER-ASSIGNMENT-REPORT.md
+data/*.tmp

@@ -42,7 +42,7 @@
 
                 &nbsp;•&nbsp;
 
-                <%= post.createdAt.toLocaleString() %>
+                <%= new Date(post.createdAt).toLocaleString() %>
 
             </p>
 
@@ -56,9 +56,13 @@
 
             <div class="post-actions">
 
-                <a href="/posts/<%= post._id %>/edit" class="button">
+                <a href="/posts/<%= post.id %>/edit" class="button">
                     Edit Post
                 </a>
+
+                <form action="/posts/<%= post.id %>/delete" method="POST" style="display:inline">
+                    <button type="submit" class="button" onclick="return confirm('Delete this post?')">Delete Post</button>
+                </form>
 
                 <a href="/" class="back-link">
                     ← Back to all posts

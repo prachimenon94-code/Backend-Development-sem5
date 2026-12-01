@@ -53,6 +53,14 @@
       color: var(--ink);
     }
 
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      font-size: 14px;
+    }
+
     .hero {
       padding: 70px 0;
       max-width: 820px;
@@ -134,6 +142,13 @@
       color: var(--muted);
     }
 
+    .report-card { background: var(--soft); }
+    .report-card .report-label { color: var(--accent); font-size: 12px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; }
+    .complete-report { background: linear-gradient(135deg, #eef4ff, #f8fbff); border: 1px solid #cbd8f5; border-radius: 16px; padding: 28px; margin-top: 26px; }
+    .complete-report h3 { margin-top: 0; font-size: 23px; }
+    .complete-report h4 { margin-bottom: 4px; color: var(--accent); }
+    .report-list { padding-left: 20px; }
+
     .tags {
       color: var(--muted);
       font-size: 18px;
@@ -164,7 +179,12 @@
   <div class="container">
     <nav>
       <a href="./">Backend Development</a>
-      <span>Semester 5</span>
+      <div class="nav-links">
+        <a href="#experiments">Experiments</a>
+        <a href="#assignments">Assignments</a>
+        <a href="#reports">Reports</a>
+        <a href="#complete-report">Complete Report</a>
+      </div>
     </nav>
 
     <div class="hero">
@@ -197,7 +217,7 @@
 
 <main class="container">
 
-  <section>
+  <section id="experiments">
     <h2>Laboratory Experiments</h2>
 
     <p class="intro">
@@ -206,6 +226,12 @@
     </p>
 
     <div class="grid">
+
+      <div class="card">
+        <h3>Final Examination — Containerized CMS</h3>
+        <p>Dockerized Express CMS with CRUD operations and persistent local volume storage.</p>
+        <a href="LAB/cms-lab/docker-assignment-report.html">Open Assignment Report →</a>
+      </div>
 
       <div class="card">
         <h3>Experiment 01 — HTML5</h3>
@@ -298,7 +324,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="assignments">
     <h2>Theory, Assignments and Unit Programs</h2>
 
     <p class="intro">
@@ -401,6 +427,51 @@
       </div>
 
     </div>
+  </section>
+
+  <section id="reports">
+    <h2>Project Reports</h2>
+    <p class="intro">Short, organized reports for every experiment and assignment are collected here so the complete work can be reviewed without leaving this page.</p>
+
+    <div class="grid">
+      <div class="card report-card"><div class="report-label">Experiment 01</div><h3>HTML5 Report</h3><p>Semantic HTML, forms, tables, lists, multimedia and page structure.</p><a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp01_HTML5">Open files →</a></div>
+      <div class="card report-card"><div class="report-label">Experiment 02</div><h3>CSS Report</h3><p>Selectors, layout systems, responsive styling and animations.</p><a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp02_CSS">Open files →</a></div>
+      <div class="card report-card"><div class="report-label">Experiment 03</div><h3>Responsive Design Report</h3><p>Flexible layouts, breakpoints and mobile-friendly presentation.</p><a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp03_Responsive_HTML_CSS">Open files →</a></div>
+      <div class="card report-card"><div class="report-label">Experiment 04</div><h3>Bootstrap and Tailwind Report</h3><p>Utility classes, components and responsive interface development.</p><a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp04_Bootstrap_Tailwind">Open files →</a></div>
+      <div class="card report-card"><div class="report-label">Experiment 05</div><h3>JavaScript Report</h3><p>Arrays, objects, functions and browser-based interactivity.</p><a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp05_JS_Arrays_Objects_Functions">Open files →</a></div>
+      <div class="card report-card"><div class="report-label">Experiments 07–08</div><h3>ES6, DOM and Events Report</h3><p>Modern JavaScript syntax, DOM manipulation and event handling.</p><a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp07_08_ES6_DOM_Events">Open files →</a></div>
+      <div class="card report-card"><div class="report-label">Experiments 09–11</div><h3>AJAX, XML, JSON and jQuery Report</h3><p>Asynchronous requests and data exchange with XML, JSON and jQuery.</p><a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp09_10_11_AJAX_XML_JSON_jQuery">Open files →</a></div>
+      <div class="card report-card"><div class="report-label">Experiment 12</div><h3>Node, Express and EJS Report</h3><p>Server-side rendering, routing, forms and Express application structure.</p><a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp12_Node_Express_EJS">Open files →</a></div>
+      <div class="card report-card"><div class="report-label">Experiment 13</div><h3>Express, Mongoose and Users Report</h3><p>MongoDB models, Mongoose integration and user operations.</p><a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp13A_Express_Mongoose_Users">Open files →</a></div>
+      <div class="card report-card"><div class="report-label">Experiment 14</div><h3>PostgreSQL and MongoDB Report</h3><p>Relational and document database operations using Node.js.</p><a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp14_PostgreSQL_MongoDB">Open files →</a></div>
+      <div class="card report-card"><div class="report-label">Experiment 15</div><h3>Django To-Do Report</h3><p>Django models, templates, URLs and complete task CRUD operations.</p><a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp15_Django_Todo">Open files →</a></div>
+      <div class="card report-card"><div class="report-label">Final Examination</div><h3>Containerized CMS Report</h3><p>Docker image, CRUD CMS, bind-mounted storage and persistence testing.</p><a href="LAB/cms-lab/docker-assignment-report.html">Open report →</a></div>
+      <div class="card report-card"><div class="report-label">Assignment 01</div><h3>Notes Application Report</h3><p>Client-side notes management using LocalStorage, JSON and CRUD operations.</p><a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/THEORY/Assignment%2001%20-%20Notes%20App">Open assignment →</a></div>
+      <div class="card report-card"><div class="report-label">Assignment 02</div><h3>PostgreSQL JSONB Report</h3><p>JSONB data modeling, querying and indexing in PostgreSQL.</p><a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/THEORY/Assignment%2002%20-%20PostgreSQL%20JSONB">Open assignment →</a></div>
+      <div class="card report-card"><div class="report-label">Database Assignment</div><h3>PostgreSQL JSONB vs MongoDB</h3><p>Comparison of document storage, queries, indexes and design choices.</p><a href="https://github.com/prachimenon94-code/Backend-Development-sem5/blob/main/THEORY/Assignment%202%20PostgreSQL%20JSONB%20vs%20MongoDB.md">Read assignment →</a></div>
+    </div>
+
+    <article id="complete-report" class="complete-report">
+      <h3>Complete Backend Development Repository Report</h3>
+      <h4>Overview</h4>
+      <p>This repository records the semester-long progression from frontend foundations to backend systems, databases, frameworks, deployment and cloud-oriented development. The work combines practical experiments, theory assignments and a production-focused PBL project.</p>
+      <h4>Learning progression</h4>
+      <ol class="report-list">
+        <li><strong>Web foundations:</strong> HTML5, CSS, responsive design, Bootstrap and Tailwind establish semantic structure and reusable interfaces.</li>
+        <li><strong>JavaScript programming:</strong> Arrays, objects, functions, ES6, DOM APIs and events introduce interactive browser applications.</li>
+        <li><strong>Asynchronous web development:</strong> AJAX, XML, JSON and jQuery demonstrate client-server communication and dynamic data loading.</li>
+        <li><strong>Backend development:</strong> Node.js, Express and EJS introduce routing, forms, middleware and server-side rendering.</li>
+        <li><strong>Data and security:</strong> MongoDB, Mongoose, PostgreSQL, JSONB, authentication and RBAC cover persistence and access control.</li>
+        <li><strong>Framework development:</strong> Django and FastAPI demonstrate structured backend applications and REST API design.</li>
+        <li><strong>Deployment:</strong> Docker, Compose, Nginx, health checks, logging, scaling and CI/CD connect application development with production operations.</li>
+      </ol>
+      <h4>Major outcomes</h4>
+      <p>The repository demonstrates CRUD implementation, REST principles, server-rendered pages, database interaction, authentication concepts, automated testing, containerization, persistent storage, monitoring and load balancing. The final CMS assignment proves that an existing application can be packaged, run on a mapped port and preserve data across container recreation.</p>
+      <h4>Technologies used</h4>
+      <p class="tags">HTML5 · CSS3 · JavaScript · Node.js · Express.js · EJS · MongoDB · Mongoose · PostgreSQL · JSONB · Django · FastAPI · Docker · Docker Compose · Nginx · GitHub Actions</p>
+      <h4>Repository conclusion</h4>
+      <p>Overall, the repository provides a complete backend-development portfolio: it begins with web fundamentals, progresses through application and database programming, and concludes with deployable, monitored and containerized services.</p>
+    </article>
   </section>
 
   <section>
