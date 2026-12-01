@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 13 — Express, MongoDB &amp; Auth | Backend Development</title>
+  <link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="../">Backend Development — Semester 5</a>
+      <div class="nav-links">
+        <a href="../">Portal Home</a>
+        <a href="../#lab-reports">All Lab Reports</a>
+        <a href="../cms-docker-report.html">Final CMS Docker Report</a>
+      </div>
+    </nav>
+
+    <div class="hero compact">
+      <div class="breadcrumb"><a href="../">Home</a> / <a href="../#lab-reports">Laboratory Reports</a> / Experiment 13</div>
+      <span class="badge">Experiment 13 · MongoDB &amp; Authentication</span>
+      <h1>Express, Mongoose &amp; User Authentication</h1>
+      <p class="lead">
+        MongoDB database integration with Mongoose schemas, user registration/login routes,
+        <code>bcrypt</code> password hashing, Express sessions, and EJS authentication views.
+      </p>
+      <div class="buttons">
+        <a class="button" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp13A_Express_Mongoose_Users">View Exp13A_Express_Mongoose_Users</a>
+        <a class="button secondary" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/exp-13-mongodb-auth">View exp-13-mongodb-auth</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>1. Implementations Included</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>Exp13A — Express + Mongoose Users</h3>
+        <p>Defines a Mongoose <code>User</code> schema/model connected to <code>mongodb://localhost:27017/userdb</code> (or <code>MONGODB_URI</code>) with <code>POST /signup</code>, <code>POST /login</code>, and <code>GET /users</code>.</p>
+      </div>
+      <div class="card">
+        <h3>Exp 13 — MongoDB Auth &amp; Sessions</h3>
+        <p>Adds <code>bcrypt</code> password hashing, server-side session management, environment-based configuration (<code>.env</code>), and EJS registration/login pages on port <code>3001</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Setup &amp; Run</h2>
+    <pre><code># Exp13A_Express_Mongoose_Users
+cd LAB/Exp13A_Express_Mongoose_Users
+npm install
+npm start   # http://localhost:3000
+
+# exp-13-mongodb-auth
+cd ../exp-13-mongodb-auth
+npm install
+cp .env.example .env
+npm run dev # http://localhost:3001</code></pre>
+
+    <div class="report-nav">
+      <a class="button secondary" href="./exp12-node-express-ejs.html">← Experiment 12</a>
+      <a class="button" href="./exp14-postgresql-mongodb.html">Next: Experiment 14 — PostgreSQL &amp; MongoDB →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  Author: <strong>Prachi Menon</strong> · <a href="../">Coursework Portal</a> ·
+  <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp13A_Express_Mongoose_Users">GitHub Folder</a>
+</footer>
+
+</body>
+</html>

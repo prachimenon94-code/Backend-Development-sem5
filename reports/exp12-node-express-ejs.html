@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 12 — Node.js, Express &amp; EJS | Backend Development</title>
+  <link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="../">Backend Development — Semester 5</a>
+      <div class="nav-links">
+        <a href="../">Portal Home</a>
+        <a href="../#lab-reports">All Lab Reports</a>
+        <a href="../cms-docker-report.html">Final CMS Docker Report</a>
+      </div>
+    </nav>
+
+    <div class="hero compact">
+      <div class="breadcrumb"><a href="../">Home</a> / <a href="../#lab-reports">Laboratory Reports</a> / Experiment 12</div>
+      <span class="badge">Experiment 12 · Server-Side Node.js</span>
+      <h1>Node.js, Express.js, EJS Templating &amp; Nodemon</h1>
+      <p class="lead">
+        Server-side routing, query/route parameters, JSON &amp; POST form handling, dynamic EJS views,
+        and live development reloads with Nodemon.
+      </p>
+      <div class="buttons">
+        <a class="button" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp12_Node_Express_EJS">View LAB/Exp12 on GitHub</a>
+        <a class="button secondary" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/exp-12a-express-ejs">View exp-12a-express-ejs</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>1. Objective &amp; Scope</h2>
+    <p class="intro">
+      Build a complete Express.js application capable of serving text, HTML, JSON, and server-rendered EJS views,
+      parsing URL route parameters, query strings, and POST payloads, and configuring Nodemon for auto-restart during development.
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Key Express Routes Implemented</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Route Group</th><th>Endpoints</th><th>Concept Demonstrated</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Response Types</strong></td><td><code>GET /</code>, <code>/text</code>, <code>/html</code>, <code>/json</code>, <code>/status</code>, <code>/info/*</code></td><td>Sending plain text, HTML, JSON payloads, and status codes</td></tr>
+          <tr><td><strong>Params &amp; Queries</strong></td><td><code>GET /user/:id</code>, <code>/product/:category/:id</code>, <code>/search?q=&amp;page=&amp;limit=</code></td><td>Route parameters and query string extraction</td></tr>
+          <tr><td><strong>Calculator API</strong></td><td><code>GET /calculate?num1=10&amp;num2=5&amp;operation=add</code></td><td>Supports <code>add</code>, <code>subtract</code>, <code>multiply</code>, <code>divide</code>, <code>modulus</code>, <code>power</code></td></tr>
+          <tr><td><strong>POST &amp; Students</strong></td><td><code>POST /register</code>, <code>POST /login</code>, <code>GET /students</code>, <code>POST /students/add</code></td><td>Form/JSON request body parsing</td></tr>
+          <tr><td><strong>EJS Views</strong></td><td><code>GET /home</code>, <code>/users</code>, <code>/profile/:id</code>, <code>/timetable</code>, <code>/student-register</code></td><td>Server-side rendering with EJS templates</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Setup &amp; Run</h2>
+    <pre><code>cd LAB/Exp12_Node_Express_EJS
+npm install
+node script.js
+npm run dev   # starts Express server with Nodemon</code></pre>
+
+    <div class="report-nav">
+      <a class="button secondary" href="./exp09-11-ajax-xml-json-jquery.html">← Experiments 09–11</a>
+      <a class="button" href="./exp13-mongodb-mongoose.html">Next: Experiment 13 — Express &amp; Mongoose →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  Author: <strong>Prachi Menon</strong> · <a href="../">Coursework Portal</a> ·
+  <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp12_Node_Express_EJS">GitHub Folder</a>
+</footer>
+
+</body>
+</html>

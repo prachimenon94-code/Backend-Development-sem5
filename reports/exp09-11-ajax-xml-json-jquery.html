@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiments 09–11 — AJAX, XML, JSON &amp; jQuery | Backend Development</title>
+  <link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="../">Backend Development — Semester 5</a>
+      <div class="nav-links">
+        <a href="../">Portal Home</a>
+        <a href="../#lab-reports">All Lab Reports</a>
+        <a href="../cms-docker-report.html">Final CMS Docker Report</a>
+      </div>
+    </nav>
+
+    <div class="hero compact">
+      <div class="breadcrumb"><a href="../">Home</a> / <a href="../#lab-reports">Laboratory Reports</a> / Experiments 09–11</div>
+      <span class="badge">Experiments 09, 10 &amp; 11 · Async Data Exchange</span>
+      <h1>AJAX, XML, JSON &amp; jQuery Interactive Directory</h1>
+      <p class="lead">
+        Asynchronous data fetching comparing native Fetch API + <code>DOMParser</code> (XML) against
+        jQuery <code>$.ajax()</code> (JSON) with live name search and course-based filtering.
+      </p>
+      <div class="buttons">
+        <a class="button" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp09_10_11_AJAX_XML_JSON_jQuery">View LAB/Exp09_10_11 on GitHub</a>
+        <a class="button secondary" href="../">← Back to Portal</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>1. Files Implemented</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>File</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>index.html</code> &amp; <code>style.css</code></td><td>Student &amp; Course Directory UI loading jQuery 3.7.1 CDN.</td></tr>
+          <tr><td><code>app.js</code></td><td>Fetch API (XML + Courses), jQuery <code>$.ajax()</code> (JSON + Course Filter), safe <code>textContent</code> DOM rendering, and live search.</td></tr>
+          <tr><td><code>students.json</code> &amp; <code>students.xml</code></td><td>Student records containing <code>id</code>, <code>name</code>, <code>course</code>, <code>email</code>, and <code>semester</code>.</td></tr>
+          <tr><td><code>courses.json</code></td><td>Course catalog with 5 academic courses.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Observation Table: Fetch API vs jQuery AJAX</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Observation</th><th>Fetch API</th><th>jQuery AJAX</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Library Required</strong></td><td>None (native browser API)</td><td>jQuery CDN (<code>jquery-3.7.1.min.js</code>)</td></tr>
+          <tr><td><strong>Request Method</strong></td><td><code>GET</code></td><td><code>GET</code></td></tr>
+          <tr><td><strong>JSON Parsing</strong></td><td><code>await response.json()</code></td><td><code>dataType: "json"</code></td></tr>
+          <tr><td><strong>Success Handling</strong></td><td><code>try</code> / <code>await</code> (Promise-based)</td><td><code>success</code> callback</td></tr>
+          <tr><td><strong>Error Handling</strong></td><td><code>catch</code> + explicit <code>if (!response.ok)</code></td><td><code>error</code> callback</td></tr>
+          <tr><td><strong>DOM Manipulation</strong></td><td>Native DOM (<code>createElement</code>, <code>textContent</code>)</td><td>jQuery <code>$()</code> selectors or native DOM</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. How to Run</h2>
+    <pre><code># Serve over local HTTP (required for fetch / $.ajax requests)
+cd LAB/Exp09_10_11_AJAX_XML_JSON_jQuery
+npx serve .   # or: python -m http.server</code></pre>
+
+    <div class="report-nav">
+      <a class="button secondary" href="./exp07-08-es6-dom.html">← Experiments 07 &amp; 08</a>
+      <a class="button" href="./exp12-node-express-ejs.html">Next: Experiment 12 — Node, Express &amp; EJS →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  Author: <strong>Prachi Menon</strong> · <a href="../">Coursework Portal</a> ·
+  <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp09_10_11_AJAX_XML_JSON_jQuery">GitHub Folder</a>
+</footer>
+
+</body>
+</html>

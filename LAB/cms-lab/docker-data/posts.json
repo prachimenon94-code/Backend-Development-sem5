@@ -1,0 +1,18 @@
+[
+  {
+    "_id": "e6339bb9ade91cfc436fbf9a",
+    "title": "Docker Volume Persistence Verified",
+    "content": "Updated via POST /posts/:id/edit! Data stored in docker-data/posts.json survives container stop, rm, and recreation.",
+    "author": "Prachi Menon",
+    "createdAt": "2026-12-01T07:30:44.214Z",
+    "updatedAt": "2026-12-01T07:30:44.577Z"
+  },
+  {
+    "_id": "8f5c070b4502adba3b74e564",
+    "title": "Containerizing Node.js CMS with Docker",
+    "content": "This post was created inside the first cms-app Docker container and saved to /app/data/posts.json.",
+    "author": "Prachi Menon",
+    "createdAt": "2026-12-01T06:02:43.336Z",
+    "updatedAt": null
+  }
+]

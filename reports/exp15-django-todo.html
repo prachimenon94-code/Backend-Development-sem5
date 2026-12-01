@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 15 — Django To-Do Application | Backend Development</title>
+  <link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="../">Backend Development — Semester 5</a>
+      <div class="nav-links">
+        <a href="../">Portal Home</a>
+        <a href="../#lab-reports">All Lab Reports</a>
+        <a href="../cms-docker-report.html">Final CMS Docker Report</a>
+      </div>
+    </nav>
+
+    <div class="hero compact">
+      <div class="breadcrumb"><a href="../">Home</a> / <a href="../#lab-reports">Laboratory Reports</a> / Experiment 15</div>
+      <span class="badge">Experiment 15 · Python Django MVT</span>
+      <h1>Django To-Do Application (Task Tracker)</h1>
+      <p class="lead">
+        Full CRUD To-Do web application built with Django MVT, SQLite ORM migrations, customized Django Admin,
+        template inheritance (<code>extends</code> &amp; <code>include</code>), and static assets.
+      </p>
+      <div class="buttons">
+        <a class="button" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp15_Django_Todo">View Exp15_Django_Todo</a>
+        <a class="button secondary" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/exp-15-django-todo">View exp-15-django-todo</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>1. Key Architectural Notes</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3><code>admin.py</code> vs <code>apps.py</code></h3>
+        <p>
+          <strong><code>admin.py</code></strong> registers models with Django Admin (<code>@admin.register(Task)</code>)
+          and customizes list display, filters, search fields, and inline editing via <code>TaskAdmin</code>.
+          <strong><code>apps.py</code></strong> defines app metadata (<code>TodoConfig</code>) referenced in <code>INSTALLED_APPS</code>.
+        </p>
+      </div>
+      <div class="card">
+        <h3><code>{% extends %}</code> vs <code>{% include %}</code></h3>
+        <p>
+          <strong><code>{% extends 'todo/base.html' %}</code></strong> implements template inheritance where child pages
+          override <code>{% block %}</code> regions. <strong><code>{% include 'todo/header.html' %}</code></strong> inserts reusable
+          partial fragments (header/footer) into the layout.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Setup, Migrations &amp; Run</h2>
+    <pre><code>cd LAB/Exp15_Django_Todo
+python -m venv venv
+# Windows: venv\Scripts\activate
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser   # optional, for /admin/
+python manage.py test
+python manage.py runserver</code></pre>
+
+    <div class="report-nav">
+      <a class="button secondary" href="./exp14-postgresql-mongodb.html">← Experiment 14</a>
+      <a class="button" href="./todo-jwt-api.html">Next: JWT Todo Backend API →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  Author: <strong>Prachi Menon</strong> · <a href="../">Coursework Portal</a> ·
+  <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp15_Django_Todo">GitHub Folder</a>
+</footer>
+
+</body>
+</html>

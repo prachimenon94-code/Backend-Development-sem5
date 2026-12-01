@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 01 — Notes App | Backend Development</title>
+  <link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="../">Backend Development — Semester 5</a>
+      <div class="nav-links">
+        <a href="../">Portal Home</a>
+        <a href="../#theory-reports">Theory &amp; Units</a>
+        <a href="../cms-docker-report.html">Final CMS Docker Report</a>
+      </div>
+    </nav>
+
+    <div class="hero compact">
+      <div class="breadcrumb"><a href="../">Home</a> / <a href="../#theory-reports">Theory &amp; Assignments</a> / Assignment 01</div>
+      <span class="badge">Theory Assignment 01 · Client Persistence</span>
+      <h1>Notes App (LocalStorage, SessionStorage &amp; JSON)</h1>
+      <p class="lead">
+        Responsive browser-based Notes application demonstrating CRUD operations, search filtering,
+        timestamps, and persistent JSON serialization via Web Storage APIs.
+      </p>
+      <div class="buttons">
+        <a class="button" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/THEORY/Assignment%2001%20-%20Notes%20App">View Assignment 01 on GitHub</a>
+        <a class="button secondary" href="../">← Back to Portal</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>1. Features &amp; Architecture</h2>
+    <ul class="clean-list">
+      <li><strong>CRUD Operations:</strong> Create, edit, mark completed, and delete notes directly in the browser.</li>
+      <li><strong>Search &amp; Timestamps:</strong> Filter notes by title or content with stored creation and update timestamps.</li>
+      <li><strong>Web Storage Persistence:</strong> Serializes and deserializes structured note objects using <code>JSON.stringify()</code> and <code>JSON.parse()</code> in <code>localStorage</code>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Tech Stack</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Technology</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><strong>HTML5 &amp; CSS3</strong></td><td>Application structure and responsive card layout</td></tr>
+          <tr><td><strong>JavaScript</strong></td><td>DOM manipulation, event handling, and CRUD state management</td></tr>
+          <tr><td><strong><code>localStorage</code> &amp; JSON</strong></td><td>Persistent client-side note serialization without a backend server</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="report-nav">
+      <a class="button secondary" href="../">← Portal Home</a>
+      <a class="button" href="./assignment02-postgresql-jsonb.html">Next: Assignment 02 — PostgreSQL JSONB →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  Author: <strong>Prachi Menon</strong> · <a href="../">Coursework Portal</a> ·
+  <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/THEORY/Assignment%2001%20-%20Notes%20App">GitHub Folder</a>
+</footer>
+
+</body>
+</html>

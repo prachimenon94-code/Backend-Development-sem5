@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Units 1–5 — Executable Backend Systems | Backend Development</title>
+  <link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="../">Backend Development — Semester 5</a>
+      <div class="nav-links">
+        <a href="../">Portal Home</a>
+        <a href="../#theory-reports">Theory &amp; Units</a>
+        <a href="../cms-docker-report.html">Final CMS Docker Report</a>
+      </div>
+    </nav>
+
+    <div class="hero compact">
+      <div class="breadcrumb"><a href="../">Home</a> / <a href="../#theory-reports">Theory &amp; Assignments</a> / Units 1–5</div>
+      <span class="badge">Units 1–5 · Core Backend Systems</span>
+      <h1>Executable Unit Programs (Units 1–5)</h1>
+      <p class="lead">
+        Eight standalone backend engineering programs spanning HTTP sessions, FastAPI REST APIs,
+        3NF SQL schemas, HMAC RBAC authentication, caching middleware, observability, automated tests, and WebSockets.
+      </p>
+      <div class="buttons">
+        <a class="button" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/THEORY">View THEORY Folder on GitHub</a>
+        <a class="button secondary" href="../">← Back to Portal</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>1. Unit Programs Directory</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Unit</th><th>File</th><th>Topics Covered</th><th>Run Command</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Unit 1</strong></td><td><code>Unit1_HTTP_Session_Server.js</code></td><td>HTTP Request/Response, Cookies, Server-Side Sessions, SSR</td><td><code>node Unit1_HTTP_Session_Server.js</code></td></tr>
+          <tr><td><strong>Unit 1</strong></td><td><code>Unit1_FastAPI_REST.py</code></td><td>RESTful APIs with FastAPI &amp; Pydantic CRUD</td><td><code>uvicorn Unit1_FastAPI_REST:app --reload</code></td></tr>
+          <tr><td><strong>Unit 2</strong></td><td><code>Unit2_Schema_CRUD_Queries.sql</code></td><td>3NF Normalization, Relational CRUD, Joins &amp; Index Optimization</td><td>Execute in PostgreSQL (<code>psql</code>)</td></tr>
+          <tr><td><strong>Unit 2</strong></td><td><code>Unit2_Auth_RBAC_API.js</code></td><td>API Versioning (<code>/api/v1</code>), HMAC Token Auth, RBAC</td><td><code>node Unit2_Auth_RBAC_API.js</code></td></tr>
+          <tr><td><strong>Unit 3</strong></td><td><code>Unit3_Middleware_Caching_Server.js</code></td><td>Middleware Pipeline, Third-Party API Aggregation, TTL Caching</td><td><code>node Unit3_Middleware_Caching_Server.js</code></td></tr>
+          <tr><td><strong>Unit 4</strong></td><td><code>Unit4_Health_Logging_Service.py</code></td><td>Structured JSON Logging, <code>/health</code> Check &amp; <code>/students</code> API</td><td><code>python Unit4_Health_Logging_Service.py</code></td></tr>
+          <tr><td><strong>Unit 4</strong></td><td><code>Unit4_Automation_API_Test.py</code></td><td>Automated API Integration Tests (<code>unittest</code>)</td><td><code>python -m unittest Unit4_Automation_API_Test.py -v</code></td></tr>
+          <tr><td><strong>Unit 5</strong></td><td><code>Unit5_WebSocket_Microservice_Profiler.js</code></td><td>Real-Time Pub/Sub, Circuit Breaker, FaaS Handler &amp; <code>perf_hooks</code></td><td><code>node Unit5_WebSocket_Microservice_Profiler.js</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="report-nav">
+      <a class="button secondary" href="./assignment02-postgresql-jsonb.html">← Assignment 02</a>
+      <a class="button" href="../cms-docker-report.html">Final Project: Containerized CMS Report →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  Author: <strong>Prachi Menon</strong> · <a href="../">Coursework Portal</a> ·
+  <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/THEORY">GitHub Folder</a>
+</footer>
+
+</body>
+</html>

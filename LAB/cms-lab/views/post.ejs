@@ -1,33 +1,21 @@
 <!DOCTYPE html>
-
 <html>
-
 <head>
-
     <title><%= post.title %> - Simple CMS</title>
-
     <link rel="stylesheet" href="/style.css">
-
 </head>
 
 <body>
 
     <header class="header">
-
         <div class="header-content">
-
-            <a href="/" class="logo">
-                Simple CMS
-            </a>
+            <a href="/" class="logo">Simple CMS</a>
 
             <a href="/posts/new" class="nav-button">
                 + New Post
             </a>
-
         </div>
-
     </header>
-
 
     <main class="container">
 
@@ -35,35 +23,33 @@
 
             <h1><%= post.title %></h1>
 
-
             <p class="post-meta">
-
                 By <strong><%= post.author %></strong>
-
                 &nbsp;•&nbsp;
-
                 <%= post.createdAt.toLocaleString() %>
-
+                <% if (post.updatedAt) { %>
+                    &nbsp;•&nbsp; Updated <%= post.updatedAt.toLocaleString() %>
+                <% } %>
             </p>
 
-
-            <div class="post-content">
-
-                <%= post.content %>
-
-            </div>
-
+            <div class="post-content"><%= post.content %></div>
 
             <div class="post-actions">
+                <div class="post-actions-row">
+                    <a href="/posts/<%= post._id %>/edit" class="button">
+                        Edit Post
+                    </a>
 
-                <a href="/posts/<%= post._id %>/edit" class="button">
-                    Edit Post
-                </a>
+                    <form action="/posts/<%= post._id %>/delete" method="POST" class="inline-form" onsubmit="return confirm('Are you sure you want to delete this post?');">
+                        <button type="submit" class="button button-danger">
+                            Delete Post
+                        </button>
+                    </form>
+                </div>
 
                 <a href="/" class="back-link">
                     ← Back to all posts
                 </a>
-
             </div>
 
         </article>
@@ -71,5 +57,4 @@
     </main>
 
 </body>
-
 </html>

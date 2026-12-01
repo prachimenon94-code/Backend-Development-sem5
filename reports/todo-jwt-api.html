@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JWT Todo Backend API — LAB/todo-app | Backend Development</title>
+  <link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="../">Backend Development — Semester 5</a>
+      <div class="nav-links">
+        <a href="../">Portal Home</a>
+        <a href="../#lab-reports">All Lab Reports</a>
+        <a href="../cms-docker-report.html">Final CMS Docker Report</a>
+      </div>
+    </nav>
+
+    <div class="hero compact">
+      <div class="breadcrumb"><a href="../">Home</a> / <a href="../#lab-reports">Laboratory Reports</a> / JWT Todo App</div>
+      <span class="badge">Lab Project · Authenticated REST API</span>
+      <h1>JWT-Authenticated Todo Backend (<code>LAB/todo-app</code>)</h1>
+      <p class="lead">
+        Modular Node.js, Express, and MongoDB REST backend supporting user registration, login,
+        JWT middleware protection, and user-scoped Todo CRUD endpoints.
+      </p>
+      <div class="buttons">
+        <a class="button" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/todo-app">View LAB/todo-app on GitHub</a>
+        <a class="button secondary" href="../">← Back to Portal</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>1. Modular Folder Structure</h2>
+    <pre><code>LAB/todo-app/
+├── config/db.js          # MongoDB connection setup
+├── middleware/auth.js    # JWT token verification middleware
+├── models/
+│   ├── Todo.js           # Mongoose Todo schema
+│   └── User.js           # Mongoose User schema
+├── routes/
+│   ├── auth.js           # User registration &amp; login endpoints
+│   └── todos.js          # Protected Todo CRUD routes
+├── server.js             # Express application entry point
+└── package.json</code></pre>
+  </section>
+
+  <section>
+    <h2>2. Technologies &amp; Features</h2>
+    <ul class="clean-list">
+      <li><strong>Authentication:</strong> User registration and login issuing JSON Web Tokens (JWT) verified by <code>middleware/auth.js</code>.</li>
+      <li><strong>Protected CRUD:</strong> Authenticated users create, view, update, and delete their own Todo records stored in MongoDB via Mongoose.</li>
+      <li><strong>Configuration:</strong> Sensitive secrets and connection strings isolated using <code>dotenv</code>.</li>
+    </ul>
+
+    <div class="report-nav">
+      <a class="button secondary" href="./exp15-django-todo.html">← Experiment 15</a>
+      <a class="button" href="../cms-docker-report.html">Final Project: Containerized CMS Report →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  Author: <strong>Prachi Menon</strong> · <a href="../">Coursework Portal</a> ·
+  <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/todo-app">GitHub Folder</a>
+</footer>
+
+</body>
+</html>

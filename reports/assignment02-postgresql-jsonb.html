@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 02 — PostgreSQL JSONB vs MongoDB | Backend Development</title>
+  <link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="../">Backend Development — Semester 5</a>
+      <div class="nav-links">
+        <a href="../">Portal Home</a>
+        <a href="../#theory-reports">Theory &amp; Units</a>
+        <a href="../cms-docker-report.html">Final CMS Docker Report</a>
+      </div>
+    </nav>
+
+    <div class="hero compact">
+      <div class="breadcrumb"><a href="../">Home</a> / <a href="../#theory-reports">Theory &amp; Assignments</a> / Assignment 02</div>
+      <span class="badge">Theory Assignment 02 · Hybrid SQL + NoSQL</span>
+      <h1>PostgreSQL <code>JSONB</code> vs MongoDB</h1>
+      <p class="lead">
+        Designing a hybrid product catalog using PostgreSQL <code>JSONB</code>, querying nested attributes with
+        <code>-&gt;</code>, <code>-&gt;&gt;</code>, <code>@&gt;</code>, and <code>?</code>, accelerating lookups with GIN indexes, and profiling via <code>EXPLAIN ANALYZE</code>.
+      </p>
+      <div class="buttons">
+        <a class="button" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/THEORY/Assignment%2002%20-%20PostgreSQL%20JSONB">View Assignment 02 Folder</a>
+        <a class="button secondary" href="https://github.com/prachimenon94-code/Backend-Development-sem5/blob/main/THEORY/Assignment%202%20PostgreSQL%20JSONB%20vs%20MongoDB.md">View Comparison Markdown</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>1. Key Concepts Covered</h2>
+    <ul class="clean-list">
+      <li><strong><code>JSON</code> vs <code>JSONB</code>:</strong> <code>JSON</code> stores raw text while <code>JSONB</code> stores decomposed binary JSON for fast querying and GIN indexing.</li>
+      <li><strong>Hybrid Schema Design:</strong> Combining strict relational columns (<code>id</code>, <code>name</code>, <code>price</code>) with flexible <code>attributes JSONB</code> in the same table.</li>
+      <li><strong>Operators &amp; Indexing:</strong> Containment (<code>@&gt;</code>), key existence (<code>?</code>), path extraction (<code>-&gt;&gt;</code>), GIN index creation, and query plan verification with <code>EXPLAIN ANALYZE</code>.</li>
+    </ul>
+
+    <div class="report-nav">
+      <a class="button secondary" href="./assignment01-notes-app.html">← Assignment 01</a>
+      <a class="button" href="./units-1-to-5.html">Next: Units 1–5 Backend Programs →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  Author: <strong>Prachi Menon</strong> · <a href="../">Coursework Portal</a> ·
+  <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/THEORY/Assignment%2002%20-%20PostgreSQL%20JSONB">GitHub Folder</a>
+</footer>
+
+</body>
+</html>

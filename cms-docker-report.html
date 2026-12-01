@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Project Report — Containerized CMS Application | Backend Development</title>
+  <link rel="stylesheet" href="./assets/portal.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="./">Backend Development — Semester 5</a>
+      <div class="nav-links">
+        <a href="./">Portal Home</a>
+        <a href="./#final-project">Main Page Summary</a>
+        <a href="./#lab-reports">Lab Reports</a>
+        <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/cms-lab">GitHub Source</a>
+      </div>
+    </nav>
+
+    <div class="hero compact">
+      <div class="breadcrumb"><a href="./">Home</a> / Final Project Report — Containerized CMS</div>
+      <span class="badge success">Final Examination Task · Verified with Docker</span>
+      <h1>Containerizing the Simple CMS Application with Docker</h1>
+      <p class="lead">
+        Packaging the Node.js, Express, and EJS Content Management System into a portable
+        <code>node:20-alpine</code> Docker image with <code>0.0.0.0:3000</code> networking, full CRUD support,
+        and persistent host volume storage in <code>docker-data/</code>.
+      </p>
+      <div class="buttons">
+        <a class="button" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/cms-lab">View LAB/cms-lab on GitHub</a>
+        <a class="button secondary" href="https://github.com/prachimenon94-code/Backend-Development-sem5/blob/main/LAB/cms-lab/Dockerfile">View Dockerfile</a>
+        <a class="button secondary" href="./">← Back to Coursework Portal</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section>
+    <h2>1. Objective &amp; Architecture Overview</h2>
+    <p class="intro">
+      The goal of this final examination task is to containerize the existing Simple CMS application
+      (<code>LAB/cms-lab</code>), expose it through a mapped host port, and guarantee that all created, updated,
+      and deleted posts persist in a bind-mounted host directory across container restarts, removals, and recreations.
+    </p>
+
+    <div class="grid four">
+      <div class="card">
+        <div class="stat-value">node:20-alpine</div>
+        <div class="stat-label">Base Image (203 MB total)</div>
+      </div>
+      <div class="card">
+        <div class="stat-value">0.0.0.0:3000</div>
+        <div class="stat-label">Container Listen Address</div>
+      </div>
+      <div class="card">
+        <div class="stat-value">/app/data</div>
+        <div class="stat-label">Container Data Mount</div>
+      </div>
+      <div class="card">
+        <div class="stat-value">Full CRUD</div>
+        <div class="stat-label">Create · View · Update · Delete</div>
+      </div>
+    </div>
+
+    <h3>Key Architectural Improvements</h3>
+    <ul class="clean-list">
+      <li><strong>Self-Contained Volume Persistence:</strong> Replaced the external localhost MongoDB dependency with structured JSON storage at <code>DATA_DIR/posts.json</code> (defaulting to <code>/app/data/posts.json</code> inside Docker and <code>./docker-data/posts.json</code> locally).</li>
+      <li><strong>Complete CRUD Coverage:</strong> Added <code>POST /posts/:id/delete</code> and UI delete controls alongside Create, View, and Edit routes, plus a <code>GET /health</code> diagnostic endpoint.</li>
+      <li><strong>Container-Safe Networking:</strong> Bound Express explicitly to <code>0.0.0.0</code> on configurable <code>PORT</code> (<code>3000</code>) so host port mappings forward traffic into the container.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Submitted Project Structure</h2>
+    <pre><code>LAB/cms-lab/
+├── docker-data/
+│   └── posts.json          # Persistent host JSON store mounted to /app/data
+├── public/
+│   └── style.css           # CMS stylesheet
+├── screenshots/
+│   ├── docker-cms-home.png # Browser proof after container recreation
+│   └── docker-cms-post.png # Post detail view with Edit &amp; Delete actions
+├── views/
+│   ├── posts.ejs           # Post index with View / Edit / Delete actions
+│   ├── post.ejs            # Individual post page
+│   ├── new-post.ejs        # Create post form
+│   └── edit-post.ejs       # Update post form
+├── .dockerignore           # Excludes node_modules, .git, docker-data, screenshots
+├── .gitignore
+├── app.js                  # Express + EJS server listening on 0.0.0.0:3000
+├── Dockerfile              # Multi-step Alpine Node.js image build
+├── package.json
+├── package-lock.json
+└── README.md</code></pre>
+  </section>
+
+  <section>
+    <h2>3. CRUD Application Endpoints</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Operation</th>
+            <th>HTTP Method &amp; Path</th>
+            <th>Behavior</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>View Posts</strong></td>
+            <td><code>GET /</code></td>
+            <td>Reads <code>posts.json</code>, sorts posts newest-first, and renders <code>views/posts.ejs</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Create Form</strong></td>
+            <td><code>GET /posts/new</code></td>
+            <td>Renders the post creation form (<code>title</code>, <code>author</code>, <code>content</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Create Post</strong></td>
+            <td><code>POST /posts</code></td>
+            <td>Validates inputs, assigns a 24-character hex <code>_id</code> and ISO timestamp, and writes to <code>posts.json</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>View Single Post</strong></td>
+            <td><code>GET /posts/:id</code></td>
+            <td>Finds post by <code>_id</code> and renders <code>views/post.ejs</code> with Edit and Delete actions (404 if missing).</td>
+          </tr>
+          <tr>
+            <td><strong>Edit Form</strong></td>
+            <td><code>GET /posts/:id/edit</code></td>
+            <td>Pre-populates <code>views/edit-post.ejs</code> with existing post values.</td>
+          </tr>
+          <tr>
+            <td><strong>Update Post</strong></td>
+            <td><code>POST /posts/:id/edit</code></td>
+            <td>Updates post content and records <code>updatedAt</code> in <code>posts.json</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Delete Post</strong></td>
+            <td><code>POST /posts/:id/delete</code></td>
+            <td>Filters the target post out of <code>posts.json</code> and redirects to <code>/</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Health Check</strong></td>
+            <td><code>GET /health</code></td>
+            <td>Returns JSON health status, active storage file path, and total saved post count.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Dockerfile &amp; .dockerignore Configuration</h2>
+    <div class="grid two">
+      <div class="card">
+        <h3>Dockerfile</h3>
+        <pre><code>FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm install --omit=dev
+
+COPY . .
+
+ENV PORT=3000
+ENV DATA_DIR=/app/data
+RUN mkdir -p /app/data
+
+EXPOSE 3000
+
+CMD ["node", "app.js"]</code></pre>
+      </div>
+      <div class="card">
+        <h3>.dockerignore</h3>
+        <pre><code>node_modules
+npm-debug.log
+.git
+.gitignore
+.env
+*.log
+.DS_Store
+docker-data
+screenshots
+README.md</code></pre>
+        <p>
+          Excluding <code>docker-data</code> from the build context ensures host data is never baked into the image
+          and is always supplied dynamically through the runtime volume mount.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Build, Run &amp; Volume Persistence Commands</h2>
+    <h3>Build the Image</h3>
+    <pre><code>docker build -t cms-app:v1 .
+docker images cms-app:v1</code></pre>
+
+    <h3>Run with Persistent Host Volume</h3>
+    <p class="intro">Linux / macOS / Git Bash:</p>
+    <pre><code>docker run -d \
+  --name cms-app \
+  -p 8080:3000 \
+  -v "$(pwd)/docker-data:/app/data" \
+  cms-app:v1</code></pre>
+
+    <p class="intro">Windows PowerShell:</p>
+    <pre><code>docker run -d `
+  --name cms-app `
+  -p 8080:3000 `
+  -v "${PWD}/docker-data:/app/data" `
+  cms-app:v1</code></pre>
+
+    <h3>Persistence Lifecycle Test (Stop, Remove &amp; Recreate)</h3>
+    <pre><code># 1. Stop and delete the original container
+docker stop cms-app
+docker rm cms-app
+
+# 2. Recreate the container pointing to the same docker-data volume
+docker run -d --name cms-app -p 8080:3000 -v "${PWD}/docker-data:/app/data" cms-app:v1
+
+# 3. Inspect container logs and persisted data inside the new container
+docker ps
+docker logs cms-app
+docker exec cms-app ls -la /app/data
+docker exec cms-app cat /app/data/posts.json</code></pre>
+  </section>
+
+  <section>
+    <h2>6. Verified Execution Logs &amp; Persisted Data</h2>
+    <p class="intro">
+      Actual terminal output captured while building <code>cms-app:v1</code>, creating/updating/deleting posts,
+      removing the container, and recreating it against <code>docker-data/</code> (tested on host port <code>8081:3000</code>
+      alongside existing PBL containers).
+    </p>
+    <pre><code>$ docker images cms-app:v1
+IMAGE        ID             DISK USAGE   CONTENT SIZE
+cms-app:v1   f2cacb290fc8        203MB         50.1MB
+
+$ docker stop cms-app &amp;&amp; docker rm cms-app
+cms-app
+cms-app
+
+$ docker run -d --name cms-app -p 8081:3000 -v "${PWD}/docker-data:/app/data" cms-app:v1
+8387913ec786bc53a0958d0e8ce032c86a55b0b5c7207b77154f4085c00ee3f6
+
+$ docker ps --filter "name=cms-app"
+CONTAINER ID   IMAGE        COMMAND                  STATUS         PORTS                                         NAMES
+8387913ec786   cms-app:v1   "docker-entrypoint.s…"   Up 2 seconds   0.0.0.0:8081->3000/tcp, [::]:8081->3000/tcp   cms-app
+
+$ docker logs cms-app
+Simple CMS server running on http://0.0.0.0:3000
+Persistent data directory: /app/data
+
+$ docker exec cms-app ls -la /app/data
+total 8
+drwxrwxrwx    1 root     root          4096 Dec  1 06:02 .
+drwxr-xr-x    1 root     root          4096 Dec  1 06:02 ..
+-rw-r--r--    1 root     root           672 Dec  1 07:30 posts.json</code></pre>
+
+    <h3>Persisted <code>docker-data/posts.json</code> After Container Recreation</h3>
+    <pre><code>[
+  {
+    "_id": "e6339bb9ade91cfc436fbf9a",
+    "title": "Docker Volume Persistence Verified",
+    "content": "Updated via POST /posts/:id/edit! Data stored in docker-data/posts.json survives container stop, rm, and recreation.",
+    "author": "Prachi Menon",
+    "createdAt": "2026-12-01T07:30:44.214Z",
+    "updatedAt": "2026-12-01T07:30:44.577Z"
+  },
+  {
+    "_id": "8f5c070b4502adba3b74e564",
+    "title": "Containerizing Node.js CMS with Docker",
+    "content": "This post was created inside the first cms-app Docker container and saved to /app/data/posts.json.",
+    "author": "Prachi Menon",
+    "createdAt": "2026-12-01T06:02:43.336Z",
+    "updatedAt": null
+  }
+]</code></pre>
+  </section>
+
+  <section>
+    <h2>7. Browser Verification Screenshots</h2>
+    <div class="grid two">
+      <div class="screenshot-frame">
+        <img src="./assets/cms-docker/docker-cms-home.png" alt="Dockerized Simple CMS home page showing persisted posts">
+        <div class="screenshot-caption">
+          <strong>CMS Home Page After Container Recreation:</strong> Both persisted posts render from <code>/app/data/posts.json</code> with View, Edit, and Delete actions.
+        </div>
+      </div>
+      <div class="screenshot-frame">
+        <img src="./assets/cms-docker/docker-cms-post.png" alt="Dockerized Simple CMS post detail view with Edit and Delete buttons">
+        <div class="screenshot-caption">
+          <strong>Post Detail Page:</strong> Displays updated post content, creation and edit timestamps, and Edit/Delete controls.
+        </div>
+      </div>
+    </div>
+
+    <div class="report-nav">
+      <a class="button secondary" href="./">← Back to Coursework Portal</a>
+      <a class="button" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/cms-lab">Open LAB/cms-lab on GitHub →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="container">
+  Author: <strong>Prachi Menon</strong> ·
+  <a href="./">Coursework Portal</a> ·
+  <a href="https://github.com/prachimenon94-code/Backend-Development-sem5">GitHub Repository</a>
+</footer>
+
+</body>
+</html>

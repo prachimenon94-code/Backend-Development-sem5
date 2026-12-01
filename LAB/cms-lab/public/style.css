@@ -224,12 +224,76 @@ button:hover {
 
 /* ---------- Post Actions ---------- */
 
+.post-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.post-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.action-link {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    color: #4f46e5;
+    background: #eef2ff;
+    border: none;
+    cursor: pointer;
+    margin-top: 0;
+}
+
+.action-link:hover {
+    background: #e0e7ff;
+}
+
+.action-delete {
+    color: #dc2626;
+    background: #fef2f2;
+}
+
+.action-delete:hover {
+    background: #fee2e2;
+}
+
 .post-actions {
     margin-top: 30px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 15px;
+}
+
+.post-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.inline-form {
+    display: inline-block;
+    margin: 0;
+}
+
+.button-danger {
+    background: #dc2626;
+    margin-top: 0;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.button-danger:hover {
+    background: #b91c1c;
 }
 
 

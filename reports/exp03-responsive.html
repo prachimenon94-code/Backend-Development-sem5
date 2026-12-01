@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 03 — Responsive Design | Backend Development</title>
+  <link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="../">Backend Development — Semester 5</a>
+      <div class="nav-links">
+        <a href="../">Portal Home</a>
+        <a href="../#lab-reports">All Lab Reports</a>
+        <a href="../cms-docker-report.html">Final CMS Docker Report</a>
+      </div>
+    </nav>
+
+    <div class="hero compact">
+      <div class="breadcrumb"><a href="../">Home</a> / <a href="../#lab-reports">Laboratory Reports</a> / Experiment 03</div>
+      <span class="badge">Experiment 03 · Responsive Layout</span>
+      <h1>Responsive Web Page with HTML5 &amp; Pure CSS</h1>
+      <p class="lead">
+        Framework-free responsive grid architecture featuring multi-viewport breakpoints, fluid media scaling,
+        and OS-aware dark mode using <code>@media (prefers-color-scheme: dark)</code>.
+      </p>
+      <div class="buttons">
+        <a class="button" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp03_Responsive_HTML_CSS">View LAB/Exp03_Responsive_HTML_CSS</a>
+        <a class="button secondary" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/exp-03-responsive-page">View LAB/exp-03-responsive-page</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>1. Objective</h2>
+    <p class="intro">
+      Design and implement a responsive multi-column web layout purely with CSS Grid, Flexbox, media queries,
+      and fluid image rules so the interface adapts smoothly across desktop, laptop, tablet, and mobile screens.
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Breakpoints &amp; Exercises Implemented</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Viewport / Feature</th><th>CSS Rule</th><th>Resulting Behavior</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Desktop (&gt; 1024px)</strong></td><td>Default Grid</td><td>4-column card layout</td></tr>
+          <tr><td><strong>Laptop / Small Desktop (&le; 1024px)</strong></td><td><code>@media (max-width: 1024px)</code></td><td>3-column card layout</td></tr>
+          <tr><td><strong>Tablet (&le; 768px)</strong></td><td><code>@media (max-width: 768px)</code></td><td>2-column card layout</td></tr>
+          <tr><td><strong>Mobile (&le; 480px)</strong></td><td><code>@media (max-width: 480px)</code></td><td>1-column stacked layout</td></tr>
+          <tr><td><strong>Responsive Image</strong></td><td><code>max-width: 100%; height: auto;</code></td><td>Fluid image scaling inside Card 4 without overflow</td></tr>
+          <tr><td><strong>Automatic Dark Mode</strong></td><td><code>@media (prefers-color-scheme: dark)</code></td><td>Switches to <code>#1a1a1a</code> background and <code>#e0e0e0</code> text</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Files Implemented</h2>
+    <ul class="clean-list">
+      <li><code>LAB/Exp03_Responsive_HTML_CSS/index.html</code> — Full responsive grid, fluid image card, and prefers-color-scheme implementation.</li>
+      <li><code>LAB/exp-03-responsive-page/index.html</code> &amp; <code>style.css</code> — Complementary semantic responsive navigation, cards, and mobile footer demo.</li>
+    </ul>
+
+    <div class="report-nav">
+      <a class="button secondary" href="./exp02-css.html">← Experiment 02</a>
+      <a class="button" href="./exp04-bootstrap-tailwind.html">Next: Experiment 04 — Bootstrap &amp; Tailwind →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  Author: <strong>Prachi Menon</strong> · <a href="../">Coursework Portal</a> ·
+  <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp03_Responsive_HTML_CSS">GitHub Folder</a>
+</footer>
+
+</body>
+</html>

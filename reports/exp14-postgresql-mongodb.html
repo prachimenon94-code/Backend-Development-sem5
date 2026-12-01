@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 14 — PostgreSQL &amp; MongoDB | Backend Development</title>
+  <link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="../">Backend Development — Semester 5</a>
+      <div class="nav-links">
+        <a href="../">Portal Home</a>
+        <a href="../#lab-reports">All Lab Reports</a>
+        <a href="../cms-docker-report.html">Final CMS Docker Report</a>
+      </div>
+    </nav>
+
+    <div class="hero compact">
+      <div class="breadcrumb"><a href="../">Home</a> / <a href="../#lab-reports">Laboratory Reports</a> / Experiment 14</div>
+      <span class="badge">Experiment 14 · Relational vs Document DBs</span>
+      <h1>PostgreSQL (<code>JSONB</code>) vs MongoDB Student Management</h1>
+      <p class="lead">
+        Implementing identical <code>student_management</code> CRUD, filtering, and aggregation workloads
+        across PostgreSQL SQL + <code>JSONB</code> (with GIN index) and MongoDB <code>mongosh</code>, plus an Express PostgreSQL app.
+      </p>
+      <div class="buttons">
+        <a class="button" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp14_PostgreSQL_MongoDB">View Exp14_PostgreSQL_MongoDB</a>
+        <a class="button secondary" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/exp-14-postgresql">View exp-14-postgresql</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>1. Files Implemented</h2>
+    <ul class="clean-list">
+      <li><code>LAB/Exp14_PostgreSQL_MongoDB/postgres_student_management.sql</code> — Database &amp; <code>students</code> table creation, 5 inserts, filtered reads, update, delete, <code>GROUP BY</code> aggregation, and <code>JSONB</code> queries with a GIN index.</li>
+      <li><code>LAB/Exp14_PostgreSQL_MongoDB/mongo_student_management.js</code> — <code>mongosh</code> script performing <code>insertMany</code>, <code>find</code>, <code>updateOne</code>, and <code>deleteOne</code>.</li>
+      <li><code>LAB/exp-14-postgresql/app.js</code> &amp; <code>schema.sql</code> — Express application executing parameterized SQL queries against PostgreSQL on port <code>3002</code>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. PostgreSQL (<code>JSONB</code>) vs MongoDB Comparison</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Aspect</th><th>PostgreSQL (<code>students</code> + <code>jsonb</code>)</th><th>MongoDB (<code>students</code> collection)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Schema</strong></td><td>Strict typed columns (<code>id</code>, <code>name</code>, <code>email</code>, <code>enrollment_date</code>) + flexible <code>jsonb</code></td><td>Schemaless JSON/BSON documents</td></tr>
+          <tr><td><strong>Query Language</strong></td><td>SQL + JSON operators (<code>-&gt;</code>, <code>-&gt;&gt;</code>, <code>@&gt;</code>)</td><td>MQL (<code>find</code>, <code>$set</code>, aggregation pipeline)</td></tr>
+          <tr><td><strong>Indexing</strong></td><td>B-tree for columns, GIN index for <code>jsonb</code></td><td><code>_id</code> index + secondary indexes</td></tr>
+          <tr><td><strong>Transactions &amp; Joins</strong></td><td>Full ACID by default + native SQL <code>JOIN</code></td><td>Multi-document transactions; <code>$lookup</code></td></tr>
+          <tr><td><strong>Developer Experience</strong></td><td>Catches invalid dates or duplicate emails immediately at the DB layer</td><td>Fast insertion of nested/varying records without migrations</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="report-nav">
+      <a class="button secondary" href="./exp13-mongodb-mongoose.html">← Experiment 13</a>
+      <a class="button" href="./exp15-django-todo.html">Next: Experiment 15 — Django To-Do →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  Author: <strong>Prachi Menon</strong> · <a href="../">Coursework Portal</a> ·
+  <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp14_PostgreSQL_MongoDB">GitHub Folder</a>
+</footer>
+
+</body>
+</html>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -22,25 +21,35 @@
 
         <div class="page-heading">
             <h1>Latest Posts</h1>
-            <p>Read and manage your blog posts.</p>
+            <p>Read, create, update, and delete your blog posts.</p>
         </div>
 
         <% posts.forEach(post => { %>
 
             <div class="post">
+                <div class="post-header-row">
+                    <div>
+                        <h2>
+                            <a href="/posts/<%= post._id %>">
+                                <%= post.title %>
+                            </a>
+                        </h2>
 
-                <h2>
-                    <a href="/posts/<%= post._id %>">
-                        <%= post.title %>
-                    </a>
-                </h2>
+                        <p class="post-meta">
+                            By <strong><%= post.author %></strong>
+                            &nbsp;•&nbsp;
+                            <%= post.createdAt.toLocaleString() %>
+                        </p>
+                    </div>
 
-                <p class="post-meta">
-                    By <strong><%= post.author %></strong>
-                    &nbsp;•&nbsp;
-                    <%= post.createdAt.toLocaleString() %>
-                </p>
-
+                    <div class="post-card-actions">
+                        <a href="/posts/<%= post._id %>" class="action-link">View</a>
+                        <a href="/posts/<%= post._id %>/edit" class="action-link">Edit</a>
+                        <form action="/posts/<%= post._id %>/delete" method="POST" class="inline-form" onsubmit="return confirm('Delete this post?');">
+                            <button type="submit" class="action-link action-delete">Delete</button>
+                        </form>
+                    </div>
+                </div>
             </div>
 
         <% }) %>
@@ -57,4 +66,3 @@
 
 </body>
 </html>
-

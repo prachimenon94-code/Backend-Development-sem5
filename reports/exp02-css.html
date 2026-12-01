@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 02 — CSS | Backend Development</title>
+  <link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="../">Backend Development — Semester 5</a>
+      <div class="nav-links">
+        <a href="../">Portal Home</a>
+        <a href="../#lab-reports">All Lab Reports</a>
+        <a href="../cms-docker-report.html">Final CMS Docker Report</a>
+      </div>
+    </nav>
+
+    <div class="hero compact">
+      <div class="breadcrumb"><a href="../">Home</a> / <a href="../#lab-reports">Laboratory Reports</a> / Experiment 02</div>
+      <span class="badge">Experiment 02 · Styling &amp; Layout</span>
+      <h1>Cascading Style Sheets (CSS)</h1>
+      <p class="lead">
+        Hands-on exploration of external, internal, and inline CSS precedence, 11 selector types,
+        box model rules, Flexbox &amp; CSS Grid with dark mode, and keyframe animations.
+      </p>
+      <div class="buttons">
+        <a class="button" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp02_CSS">View LAB/Exp02_CSS on GitHub</a>
+        <a class="button secondary" href="../">← Back to Portal</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>1. Objective</h2>
+    <p class="intro">
+      Demonstrate all three CSS inclusion methods, selector specificity, layout systems (Flexbox and Grid),
+      and interactive visual transitions/animations across dedicated modular demo pages.
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Files Implemented</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>File</th><th>Topic Demonstrated</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>index-external.html</code> + <code>styles.css</code></td><td>External stylesheet linking and separation of presentation from markup.</td></tr>
+          <tr><td><code>index-internal.html</code></td><td>Internal <code>&lt;style&gt;</code> block and CSS Box Model (margin, border, padding, content).</td></tr>
+          <tr><td><code>index-inline.html</code></td><td>Inline <code>style=""</code> attributes and CSS cascade specificity precedence.</td></tr>
+          <tr><td><code>index-selectors.html</code></td><td>11 CSS selector patterns (universal, element, class, ID, attribute, pseudo-class, combinators).</td></tr>
+          <tr><td><code>index-layout.html</code></td><td>Flexbox alignment, CSS Grid tracks, and interactive Dark Mode toggle.</td></tr>
+          <tr><td><code>index-animations.html</code></td><td>CSS <code>transition</code> properties, <code>@keyframes</code> animations, and loading spinner.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Key Concepts &amp; Takeaways</h2>
+    <ul class="clean-list">
+      <li><strong>Cascade &amp; Specificity:</strong> Inline styles override internal/external rules; external stylesheets provide shared maintainability across pages.</li>
+      <li><strong>Modern Layout Engines:</strong> Flexbox handles one-dimensional alignment while CSS Grid orchestrates multi-column card layouts cleanly.</li>
+      <li><strong>Motion &amp; Feedback:</strong> Hardware-friendly CSS transitions and <code>@keyframes</code> create smooth UI feedback without heavy scripts.</li>
+    </ul>
+
+    <div class="report-nav">
+      <a class="button secondary" href="./exp01-html5.html">← Experiment 01</a>
+      <a class="button" href="./exp03-responsive.html">Next: Experiment 03 — Responsive Design →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  Author: <strong>Prachi Menon</strong> · <a href="../">Coursework Portal</a> ·
+  <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp02_CSS">GitHub Folder</a>
+</footer>
+
+</body>
+</html>

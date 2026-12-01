@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 04 — Bootstrap &amp; Tailwind CSS | Backend Development</title>
+  <link rel="stylesheet" href="../assets/portal.css">
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="../">Backend Development — Semester 5</a>
+      <div class="nav-links">
+        <a href="../">Portal Home</a>
+        <a href="../#lab-reports">All Lab Reports</a>
+        <a href="../cms-docker-report.html">Final CMS Docker Report</a>
+      </div>
+    </nav>
+
+    <div class="hero compact">
+      <div class="breadcrumb"><a href="../">Home</a> / <a href="../#lab-reports">Laboratory Reports</a> / Experiment 04</div>
+      <span class="badge">Experiment 04 · CSS Frameworks</span>
+      <h1>Responsive Pages with Bootstrap 5 &amp; Tailwind CSS</h1>
+      <p class="lead">
+        Side-by-side implementation and architectural comparison of a responsive landing page
+        built with component-oriented Bootstrap 5.3 and utility-first Tailwind CSS.
+      </p>
+      <div class="buttons">
+        <a class="button" href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp04_Bootstrap_Tailwind">View LAB/Exp04_Bootstrap_Tailwind on GitHub</a>
+        <a class="button secondary" href="../">← Back to Portal</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section>
+    <h2>1. Objective &amp; Implementation</h2>
+    <p class="intro">
+      Build an identical responsive landing page — including navigation bar, hero banner, 3-card services grid,
+      responsive contact form, and footer — using both Bootstrap 5.3.3 and Tailwind CSS via CDN, then evaluate trade-offs.
+    </p>
+    <ul class="clean-list">
+      <li><code>exp04-bootstrap.html</code> — Component-driven layout using Bootstrap's grid, <code>navbar</code>, <code>card</code>, and <code>btn</code> classes.</li>
+      <li><code>exp04-tailwind.html</code> — Utility-first layout composing spacing, flexbox/grid, colors, and responsive prefixes directly in markup.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Framework Comparison</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Aspect</th><th>Bootstrap 5 (<code>exp04-bootstrap.html</code>)</th><th>Tailwind CSS (<code>exp04-tailwind.html</code>)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Design Paradigm</strong></td><td>Pre-styled UI component classes (<code>card</code>, <code>btn</code>, <code>navbar</code>)</td><td>Atomic utility tokens (<code>px-4</code>, <code>rounded-xl</code>, <code>flex</code>)</td></tr>
+          <tr><td><strong>Markup Readability</strong></td><td>Shorter class lists following standard Bootstrap conventions</td><td>Longer class lists, with styling immediately visible inline</td></tr>
+          <tr><td><strong>Customization</strong></td><td>Requires Sass variable overrides or custom CSS rules</td><td>Direct composition and custom design tweaks via utility classes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="report-nav">
+      <a class="button secondary" href="./exp03-responsive.html">← Experiment 03</a>
+      <a class="button" href="./exp05-javascript.html">Next: Experiment 05 — JavaScript →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  Author: <strong>Prachi Menon</strong> · <a href="../">Coursework Portal</a> ·
+  <a href="https://github.com/prachimenon94-code/Backend-Development-sem5/tree/main/LAB/Exp04_Bootstrap_Tailwind">GitHub Folder</a>
+</footer>
+
+</body>
+</html>
